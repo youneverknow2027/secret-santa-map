@@ -51,6 +51,13 @@ button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px s
 .cover-leaf.left{left:0;transform-origin:left center;border-right:1px solid #6f4928}
 .cover-leaf.right{right:0;transform-origin:right center;border-left:1px solid #6f4928}
 .cover-print{position:absolute;top:0;width:200%;height:100%;color:#674322}
+.cover-print .mobile-cover{display:none}
+@media(max-width:600px){
+ .cover-print .desktop-cover{display:none}
+ .cover-print .mobile-cover{display:inline}
+ .cover-action{bottom:max(5%,12px)}
+ .cover-action button{font-size:1.05rem;padding:15px 25px;margin:0 0 8px}
+}
 .cover-leaf.left .cover-print{left:0}.cover-leaf.right .cover-print{right:0}
 .cover-leaf.left:after,.cover-leaf.right:after{content:"";position:absolute;top:0;bottom:0;width:16px;pointer-events:none}
 .cover-leaf.left:after{right:0;background:linear-gradient(90deg,transparent,#67432266)}
@@ -332,7 +339,7 @@ button.secondary:hover{background:#d9b67d88}
  </g>
  <g id="cover-sole" fill="#61341e"><use href="#sole" transform="rotate(-90) scale(.34)"/></g>
  <path id="cover-walk-a" d="M18 127Q98 99 128 165T222 223Q263 238 270 290 M13 410Q95 390 121 348T224 318 M67 645Q132 568 210 590T322 560 M579 62Q652 105 707 81T887 118 M609 551Q657 502 710 521T881 469 M625 653Q707 596 759 627T893 606"/>
- <symbol id="cover-map" viewBox="0 0 900 700" preserveAspectRatio="none">
+ <symbol id="cover-map" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice">
   <rect width="900" height="700" fill="#d9bc89"/>
   <rect width="900" height="700" fill="url(#cover-grain)"/>
   <g opacity=".82" id="cover-rooms"></g>
@@ -343,11 +350,14 @@ button.secondary:hover{background:#d9b67d88}
   </g>
   <g id="cover-steps" opacity=".9"></g>
   <ellipse cx="450" cy="335" rx="240" ry="213" fill="url(#cover-clear)"/>
+  <g id="cover-ribbon">
   <g stroke="#68431f" fill="none" stroke-width="1.5">
    <path d="M278 135Q308 113 337 134T390 133Q414 109 450 130Q486 109 510 133T563 134Q592 113 622 135Q607 143 589 142Q599 157 577 160Q560 145 538 151Q512 171 486 153Q467 144 450 155Q433 144 414 153Q388 171 362 151Q340 145 323 160Q301 157 311 142Q293 143 278 135Z"/>
    <path d="M285 135Q310 121 337 140 M615 135Q590 121 563 140 M315 144Q329 137 345 145 M585 144Q571 137 555 145"/>
   </g>
   <text x="450" y="144" text-anchor="middle" fill="#68431f" font-family="Georgia,serif" font-size="17" font-style="italic" letter-spacing="2">Тайный Санта</text>
+  </g>
+  <g id="cover-emblem">
   <g stroke="#694423" fill="none">
    <path d="M294 421L450 494 606 421 450 347Z" fill="url(#stonework)" stroke-width="2"/>
    <path d="M294 421V384L450 309 606 384V421L450 494Z" fill="url(#stonework)" stroke-width="2"/>
@@ -368,13 +378,28 @@ button.secondary:hover{background:#d9b67d88}
    <text x="450" y="386" font-size="28">Карта</text>
    <text x="450" y="415" font-size="27">волшебства</text>
   </g>
+  </g>
   <text x="450" y="538" text-anchor="middle" fill="#68431f" font-family="Georgia,serif" font-style="italic" font-size="19" letter-spacing="2">Посвящается Кате</text>
+ </symbol>
+ <symbol id="cover-map-mobile" viewBox="0 0 440 760" preserveAspectRatio="xMidYMid slice">
+  <rect width="440" height="760" fill="#d9bc89"/>
+  <rect width="440" height="760" fill="url(#cover-grain)"/>
+  <g stroke="#694423" fill="none" stroke-width="1" opacity=".65">
+   <path d="M0 128Q62 106 75 172T47 266Q15 307 64 349 M0 134Q62 112 69 174T42 267Q9 307 59 353"/>
+   <path d="M440 147Q386 125 365 184T394 279Q427 314 380 354 M440 153Q391 131 371 186T399 277Q431 314 385 358"/>
+   <path d="M0 503Q70 476 101 531T185 596 M0 510Q66 482 95 534T181 602 M440 508Q377 480 346 534T265 601 M440 515Q381 486 352 538T269 607"/>
+  </g>
+  <g id="mobile-rooms" opacity=".82"></g>
+  <ellipse cx="220" cy="368" rx="151" ry="185" fill="url(#cover-clear)"/>
+  <use href="#cover-ribbon" transform="translate(220 152) scale(.67) translate(-450 -140)"/>
+  <use href="#cover-emblem" transform="translate(220 374) scale(.82) translate(-450 -380)"/>
+  <text x="220" y="524" text-anchor="middle" fill="#68431f" font-family="Georgia,serif" font-style="italic" font-size="17">Посвящается Кате</text>
  </symbol>
 </defs>
 </svg>
 <div class="folded-map">
- <div class="cover-leaf left"><svg class="cover-print" aria-hidden="true"><use href="#cover-map" width="100%" height="100%"/></svg></div>
- <div class="cover-leaf right"><svg class="cover-print" aria-hidden="true"><use href="#cover-map" width="100%" height="100%"/></svg></div>
+ <div class="cover-leaf left"><svg class="cover-print" aria-hidden="true"><use class="desktop-cover" href="#cover-map" width="100%" height="100%"/><use class="mobile-cover" href="#cover-map-mobile" width="100%" height="100%"/></svg></div>
+ <div class="cover-leaf right"><svg class="cover-print" aria-hidden="true"><use class="desktop-cover" href="#cover-map" width="100%" height="100%"/><use class="mobile-cover" href="#cover-map-mobile" width="100%" height="100%"/></svg></div>
  <div class="cover-action"><button id="open-folded-map">Открыть карту ✦</button></div>
 </div>
 </main>
@@ -401,6 +426,23 @@ for(const [kind,x,y,turn,scale] of motifs){
  motif.setAttribute('href','#cover-'+kind);
  motif.setAttribute('transform','translate('+x+' '+y+') rotate('+turn+' 40 40) scale('+scale+')');
  rooms.appendChild(motif);
+}
+const mobileRooms=document.getElementById('mobile-rooms');
+const mobileMotifs=[
+ ['toad',12,12,-12,.82],['stars',90,13,12,.72],['broom',154,3,-8,.9],
+ ['orb',239,8,10,.83],['brew',320,7,-12,.9],['stars',394,57,15,.6],
+ ['brew',-7,92,12,.8],['toad',32,174,-10,.85],['orb',-15,243,13,.83],
+ ['broom',15,327,-12,.83],['stars',-8,406,10,.68],['toad',11,462,-12,.82],
+ ['orb',359,109,12,.86],['broom',372,193,-13,.82],['toad',367,265,14,.86],
+ ['brew',375,347,-13,.84],['orb',366,435,10,.85],
+ ['stars',29,559,-10,.75],['broom',94,552,12,.87],['toad',171,561,-12,.86],
+ ['orb',249,552,10,.86],['brew',327,556,-10,.9],['stars',386,624,12,.65]
+];
+for(const [kind,x,y,turn,scale] of mobileMotifs){
+ const motif=document.createElementNS(svgArtNS,'use');
+ motif.setAttribute('href','#cover-'+kind);
+ motif.setAttribute('transform','translate('+x+' '+y+') rotate('+turn+' 40 40) scale('+scale+')');
+ mobileRooms.appendChild(motif);
 }
 const inscriptions=[
  [69,204,-12,'Жабий двор'],[37,320,8,'Котлы зельеварения'],
