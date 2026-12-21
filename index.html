@@ -44,6 +44,16 @@ button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px s
 .reveal{animation: magical-appear .8s ease both}
 @keyframes magical-appear{0%{opacity:0;transform:translateY(8px);filter:blur(3px)}65%{opacity:1;filter:drop-shadow(0 0 9px #fff1b7)}100%{opacity:1;transform:translateY(0);filter:none}}
 @media(prefers-reduced-motion:reduce){.winter,.magic-dust,.map-tracks{display:none}}
+button{position:relative;isolation:isolate;overflow:hidden;padding:15px 26px;border:1px solid #68421f;border-radius:12px 3px 12px 3px;background:linear-gradient(155deg,#795338,#4b2b1c 58%,#654027);color:#fff0c8;box-shadow:0 3px 0 #382113,0 5px 10px #68431f44,inset 0 1px 3px #f4d29366;letter-spacing:.025em}
+button:before{content:"";position:absolute;inset:4px;border:1px solid #e0b56d99;border-radius:8px 1px 8px 1px;pointer-events:none}
+button:after{content:"";position:absolute;inset:-50% -70%;background:linear-gradient(110deg,transparent 42%,#ffe8a944 49%,transparent 56%);transform:translateX(-65%);pointer-events:none;transition:transform .65s ease}
+button:hover{background:linear-gradient(155deg,#8b6040,#603821 58%,#75492c);transform:translateY(-2px);box-shadow:0 4px 0 #382113,0 7px 14px #68431f55}
+button:hover:after,button:focus-visible:after{transform:translateX(65%)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #382113}
+button:focus-visible{outline:2px solid #69431f;outline-offset:4px}
+button.secondary{padding:13px 22px;color:#4e301d;background:#e6c99766;border-color:#805735;box-shadow:inset 0 1px 3px #fff3cf88}
+button.secondary:before{border-color:#80573566}
+button.secondary:hover{background:#d9b67d88}
 </style>
 </head>
 <body>
@@ -163,14 +173,14 @@ button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px s
 <h2>Подсказка № 1</h2>
 <p>В этой укромной комнатке трудятся эльфы СМ. Они редко появляются в общем пространстве, зато день и ночь, не покладая рук, решают самые разные задачки для простых смертных.</p>
 <p>Прислушайся… Возможно, за потайной дверью уже шуршит праздничная обёртка. ✨</p>
-<button data-go="clue2">Найти вторую подсказку ✦</button><button class="secondary" data-go="intro">Назад</button>
+<button data-go="clue2">Найти вторую подсказку ✦</button>
 </section>
 <section class="panel" id="clue2" hidden>
 <div class="steps">Вторая отметка на карте</div>
 <h2>Подсказка № 2</h2>
 <p>Для кого-то эта комнатка — всего лишь обычный чулан. А для тебя, Катя, она станет Выручай-комнатой, как в Хогвартсе.</p>
 <p>Стоит лишь хорошенько пожелать — и она покажет тебе то, что ты загадала. ✨</p>
-<button data-go="end">Произнести заклинание ✦</button><button class="secondary" data-go="clue1">Назад</button>
+<button data-go="end">Произнести заклинание ✦</button>
 </section>
 <section class="panel" id="end" hidden>
 <div class="seal" aria-hidden="true">✦</div>
@@ -178,14 +188,13 @@ button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px s
 <p>«Требую, чтобы появилась комната, в которой спрятан мой подарок!»</p>
 <p>Теперь за тобой следуют только добрые следы волшебства. Пусть поиски приведут тебя к праздничному сюрпризу!</p>
 <button data-go="clue3">Открыть подсказку № 3 ✦</button>
-<button class="secondary" data-go="intro">Пройти путь заново</button>
 </section>
 <section class="panel" id="clue3" hidden>
 <div class="steps">Третья отметка на карте</div>
 <h2>Подсказка № 3</h2>
 <p>Ищи Выручай-комнату за открытыми залами, где собрались мастера разработки. Там вместо сов и перьев шуршат клавиши, а на светящихся свитках рождаются заклинания кода.</p>
 <p>Миновав их ряды, ты попадёшь в пространство эльфов. Там, среди их владений, притаилась неприметная комнатка. Быть может, она откроется лишь тому, кто знает, что ищет. ✨</p>
-<button class="secondary" data-go="end">Вернуться к карте</button>
+<button class="secondary" data-go="intro">Вернуться к карте</button>
 </section>
 <svg class="map-tracks" viewBox="0 0 900 700" preserveAspectRatio="none" aria-hidden="true">
 <defs>
