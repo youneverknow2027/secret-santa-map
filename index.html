@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта Тайного Санты — для Кати</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#21170f;color:#392516;font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center;padding:clamp(12px,4vw,48px)}
+.map{position:relative;isolation:isolate;width:min(940px,100%);min-height:650px;overflow:hidden;background:radial-gradient(ellipse at 48% 35%,#f8e6b9 0%,#e8c98c 55%,#bf9257 100%);border:1px solid #9a6e38;box-shadow:0 12px 55px #0009,inset 0 0 55px #81532577;padding:clamp(32px,7vw,80px) clamp(24px,8vw,95px);text-align:center}
+.map:before{content:"";position:absolute;inset:13px;border:2px solid #70451f88;outline:1px solid #70451f66;outline-offset:5px;pointer-events:none}
+.map:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.engraving{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.22;pointer-events:none;color:#714621}
+.corner{position:absolute;width:60px;height:60px;color:#70451f;opacity:.75}.tl{top:18px;left:18px}.tr{top:18px;right:18px;transform:scaleX(-1)}.bl{bottom:18px;left:18px;transform:scaleY(-1)}.br{bottom:18px;right:18px;transform:scale(-1)}
+.kicker{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:bold;color:#68431f}.crest{font-size:30px;margin:12px 0;color:#75451f}h1{font-weight:normal;font-size:clamp(2.4rem,7vw,5rem);line-height:1.04;margin:12px 0;color:#492b19;text-shadow:0 1px #fff3d3} .subtitle{font-style:italic;font-size:clamp(1rem,2.4vw,1.35rem);margin:14px 0 24px}.rule{display:flex;align-items:center;gap:12px;max-width:350px;margin:20px auto;color:#75451f}.rule:before,.rule:after{content:"";height:1px;background:currentColor;flex:1}
+.panel{max-width:650px;margin:auto}.panel p{font-size:clamp(1.05rem,2.3vw,1.3rem);line-height:1.65;margin:15px 0}.panel h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:normal;margin:12px 0}.panel[hidden]{display:none}
+button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px solid #3c2314;border-radius:3px;padding:13px 23px;margin:15px 5px 5px;box-shadow:0 2px 0 #382113;transition:background .2s,transform .2s}button:hover{background:#75482b;transform:translateY(-1px)}button:focus-visible{outline:3px solid #714521;outline-offset:4px}.secondary{background:transparent;color:#4e301d;border-color:#805735;box-shadow:none}.secondary:hover{background:#bd94534d}
+.steps{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;margin-top:24px;color:#68431f}.footprints{height:50px;width:210px;margin:18px auto 0;opacity:.65;color:#68431f}.footprints g{animation:walk 3s ease-in-out infinite alternate}@keyframes walk{to{transform:translateX(15px)}}.seal{font-size:2.4rem}.reveal{animation:appear .65s ease both}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:500px){.map{min-height:570px;padding:38px 24px}.corner{width:37px;height:37px}.tl,.bl{left:16px}.tr,.br{right:16px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.map-tracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;color:#70451f;opacity:.38}
+.candles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.candle{position:absolute;left:var(--left);top:var(--top);width:var(--width);height:calc(var(--width) * 3.2);border-radius:45% 45% 18% 18% / 5% 5% 5% 5%;background:linear-gradient(90deg,#b98646,#f7dda1 28%,#fff0c0 55%,#c89751);box-shadow:0 3px 5px #69432155;opacity:.9;animation:float-candle var(--speed) ease-in-out var(--delay) infinite alternate}
+.candle:before{content:"";position:absolute;left:44%;top:-5px;width:2px;height:7px;background:#50331c}
+.candle:after{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);width:55%;height:30%;border-radius:55% 45% 55% 45% / 75% 75% 30% 30%;background:radial-gradient(ellipse at 50% 80%,#fffbe0 0%,#ffe48a 40%,#e8902d 80%);box-shadow:0 0 12px 4px #ffc65688,0 0 28px 8px #f6a73244;transform-origin:50% 100%;animation:flicker 1.4s ease-in-out var(--delay) infinite alternate}
+.holly{position:absolute;width:250%;height:auto;left:50%;bottom:-22%;transform:translateX(-50%);overflow:visible}
+@keyframes float-candle{from{transform:translateY(-5px) rotate(-2deg)}to{transform:translateY(7px) rotate(2deg)}}
+@keyframes flicker{0%,100%{transform:translateX(-50%) scale(1);opacity:1}35%{transform:translateX(-55%) scale(.92,1.08);opacity:.85}70%{transform:translateX(-45%) scale(1.05,.94)}}
+@media(max-width:600px){.candles .candle:nth-child(n+5){display:none}.candles{opacity:.7}}
+.footfall{opacity:0;animation:footfall var(--cycle) linear var(--delay) infinite}
+@keyframes footfall{0%{opacity:0}1.5%,5%{opacity:.9}8%,100%{opacity:0}}
+.winter,.magic-dust{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.snowflake{position:absolute;top:-20px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fffaf0;box-shadow:0 0 7px #fff9;opacity:var(--alpha);animation: snowfall var(--duration) linear var(--delay) infinite}
+@keyframes snowfall{from{transform:translate(0,-20px)}to{transform:translate(var(--drift),calc(100vh + 40px))}}
+.crest{animation: candlelight 3s ease-in-out infinite alternate}
+@keyframes candlelight{from{text-shadow:0 0 3px #fff1bb}to{text-shadow:0 0 12px #fff5c8,0 0 24px #dca549}}
+.magic-spark{position:absolute;left:var(--x);top:var(--y);color:#fff3bd;font-size:var(--size);text-shadow:0 0 8px #f4c450;animation: scatter .85s ease-out forwards}
+@keyframes scatter{from{opacity:1;transform:translate(-50%,-50%) scale(.5)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(90deg)}}
+.reveal{animation: magical-appear .8s ease both}
+@keyframes magical-appear{0%{opacity:0;transform:translateY(8px);filter:blur(3px)}65%{opacity:1;filter:drop-shadow(0 0 9px #fff1b7)}100%{opacity:1;transform:translateY(0);filter:none}}
+@media(prefers-reduced-motion:reduce){.winter,.magic-dust,.map-tracks{display:none}}
+</style>
+</head>
+<body>
+<div class="winter" aria-hidden="true"></div>
+<div class="magic-dust" aria-hidden="true"></div>
+<main class="map">
+<div class="candles" aria-hidden="true">
+<span class="candle" style="--left:4%;--top:22%;--width:13px;--speed:4s;--delay:-1s"></span>
+<span class="candle" style="--left:8%;--top:57%;--width:17px;--speed:5s;--delay:-3s"></span>
+<span class="candle" style="--left:94%;--top:24%;--width:15px;--speed:4.7s;--delay:-2s"></span>
+<span class="candle" style="--left:89%;--top:65%;--width:12px;--speed:5.5s;--delay:-4s"></span>
+<span class="candle" style="--left:16%;--top:8%;--width:10px;--speed:4.5s;--delay:-2s"></span>
+<span class="candle" style="--left:82%;--top:9%;--width:11px;--speed:5s;--delay:-1s"></span>
+</div>
+<svg class="engraving" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><pattern id="tiles" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 0H36V36H0Z M0 18H36 M18 0V36" fill="none" stroke="currentColor" stroke-width=".7"/></pattern><g id="tower"><path d="M0 110V35L23 0 46 35V110Z M-5 35H51 M8 35V110 M38 35V110 M16 52Q23 41 30 52V67H16Z M16 79Q23 68 30 79V94H16Z" fill="none" stroke="currentColor" stroke-width="2"/></g></defs>
+<path d="M0 200L120 200 120 270 180 270 180 380 70 380 70 470 0 470Z M900 130H790V215H735V335H840V450H900Z M0 550H110V500H220V620H340V700H0Z M900 530H770V485H680V605H580V700H900Z" fill="url(#tiles)" stroke="currentColor" stroke-width="4"/>
+<g fill="none" stroke="currentColor" stroke-width="2"><path d="M0 180H140V250H195V395H85V485H0 M900 110H775V200H720V350H825V465H900 M0 535H95V485H235V605H355V700 M900 515H785V470H665V590H565V700"/><path d="M20 420Q90 400 150 445T300 470 M900 395Q825 370 760 405T610 430" stroke-dasharray="5 5"/></g>
+<use href="#tower" x="30" y="65"/><use href="#tower" x="818" y="8"/><use href="#tower" x="100" y="565"/><use href="#tower" x="755" y="555"/>
+</svg>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><g id="orn" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 57V2H57 M7 48V7H48 M9 30C36 30 30 9 30 9 M12 24C25 24 24 12 24 12 M8 40Q30 42 39 15Q42 8 52 9 M15 8Q8 25 15 34 M32 12Q38 22 47 17"/></g></defs></svg>
+<svg class="corner tl" viewBox="0 0 60 60"><use href="#orn"/></svg><svg class="corner tr" viewBox="0 0 60 60"><use href="#orn"/></svg><svg class="corner bl" viewBox="0 0 60 60"><use href="#orn"/></svg><svg class="corner br" viewBox="0 0 60 60"><use href="#orn"/></svg>
+<div class="kicker">Тайный Санта · Карта тайн</div>
+<div class="crest" aria-hidden="true">❦</div>
+<h1>Карта волшебства</h1>
+<div class="subtitle">Посвящается Кате</div>
+<div class="rule" aria-hidden="true">✦</div>
+<section class="panel reveal" id="intro">
+<p>Катя, пусть предвкушение праздника и волшебства начнётся для тебя с этих строк.</p>
+<p>Твой Тайный Санта припрятал подарок в одной из самых редко посещаемых комнаток мира «СМ». Чтобы найти его, тебе понадобятся внимательность, немного магии и чутьё настоящей гриффиндорки.</p>
+<button data-go="clue1">Открыть первую подсказку ✦</button>
+</section>
+<section class="panel" id="clue1" hidden>
+<div class="steps">Первая отметка на карте</div>
+<h2>Подсказка № 1</h2>
+<p>В этой укромной комнатке трудятся эльфы СМ. Они редко появляются в общем пространстве, зато день и ночь, не покладая рук, решают самые разные задачки для простых смертных.</p>
+<p>Прислушайся… Возможно, за потайной дверью уже шуршит праздничная обёртка. ✨</p>
+<button data-go="clue2">Найти вторую подсказку ✦</button><button class="secondary" data-go="intro">Назад</button>
+</section>
+<section class="panel" id="clue2" hidden>
+<div class="steps">Вторая отметка на карте</div>
+<h2>Подсказка № 2</h2>
+<p>Для кого-то эта комнатка — всего лишь обычный чулан. А для тебя, Катя, она станет Выручай-комнатой, как в Хогвартсе.</p>
+<p>Стоит лишь хорошенько пожелать — и она покажет тебе то, что ты загадала. ✨</p>
+<button data-go="end">Произнести заклинание ✦</button><button class="secondary" data-go="clue1">Назад</button>
+</section>
+<section class="panel" id="end" hidden>
+<div class="seal" aria-hidden="true">✦</div>
+<h2>Карта открыта!</h2>
+<p>«Требую, чтобы появилась комната, в которой спрятан мой подарок!»</p>
+<p>Теперь за тобой следуют только добрые следы волшебства. Пусть поиски приведут тебя к праздничному сюрпризу!</p>
+<button data-go="clue3">Открыть подсказку № 3 ✦</button>
+<button class="secondary" data-go="intro">Пройти путь заново</button>
+</section>
+<section class="panel" id="clue3" hidden>
+<div class="steps">Третья отметка на карте</div>
+<h2>Подсказка № 3</h2>
+<p>Ищи Выручай-комнату за открытыми залами, где собрались мастера разработки. Там вместо сов и перьев шуршат клавиши, а на светящихся свитках рождаются заклинания кода.</p>
+<p>Миновав их ряды, ты попадёшь в пространство эльфов. Там, среди их владений, притаилась неприметная комнатка. Быть может, она откроется лишь тому, кто знает, что ищет. ✨</p>
+<button class="secondary" data-go="end">Вернуться к карте</button>
+</section>
+<svg class="map-tracks" viewBox="0 0 900 700" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<path id="sole" d="M-10 -3C-13 -6 -9 -9 -4 -8L4 -6Q9 -5 9 -2Q8 2 3 2L-5 1Q-9 0 -10 -3ZM-15 -4L-12 -4 -11 1 -15 1Z"/>
+<path id="walking-route" d="M135 575 Q85 550 85 475 V175 Q85 65 190 65 H675 Q815 65 815 175 V465 Q815 630 665 630 H260 Q180 630 135 575"/>
+</defs>
+<g id="moving-steps"></g>
+</svg>
+</main>
+<script>
+const hollyArt='<svg class="holly" viewBox="0 0 60 28" aria-hidden="true"><g fill="#35613a" stroke="#24492c" stroke-width="1"><path d="M30 19Q18 20 8 8L14 9 12 3 21 9 23 5 28 13Z"/><path d="M30 19Q42 20 52 8L46 9 48 3 39 9 37 5 32 13Z"/><path d="M29 19Q15 26 3 18L9 16 6 12 17 15 18 11 25 16Z"/><path d="M31 19Q45 26 57 18L51 16 54 12 43 15 42 11 35 16Z"/></g><g stroke="#86a55d" stroke-width="1" fill="none"><path d="M28 17L13 7 M32 17L47 7 M26 19L9 18 M34 19L51 18"/></g><g fill="#ae2830" stroke="#742028" stroke-width=".8"><circle cx="25" cy="18" r="4"/><circle cx="35" cy="18" r="4"/><circle cx="30" cy="23" r="4"/></g><g fill="#f3a09a"><circle cx="24" cy="16.5" r="1"/><circle cx="34" cy="16.5" r="1"/><circle cx="29" cy="21.5" r="1"/></g></svg>';
+document.querySelectorAll('.candle').forEach(candle=>candle.insertAdjacentHTML('beforeend',hollyArt));
+const svgNS='http://www.w3.org/2000/svg';
+const steps=document.getElementById('moving-steps');
+const route=document.getElementById('walking-route');
+const length=route.getTotalLength(), stride=29, interval=.42;
+const count=Math.floor(length/stride), cycle=count*interval+3;
+steps.setAttribute('fill','currentColor');
+for(let i=0;i<count;i++){
+ const distance=i*stride+stride/2;
+ const point=route.getPointAtLength(distance);
+ const ahead=route.getPointAtLength(Math.min(length,distance+2));
+ const angle=Math.atan2(ahead.y-point.y,ahead.x-point.x);
+ const side=i%2===0?-7:7;
+ const x=point.x-Math.sin(angle)*side, y=point.y+Math.cos(angle)*side;
+ const step=document.createElementNS(svgNS,'use');
+ step.setAttribute('href','#sole');
+ step.setAttribute('transform','translate('+x+' '+y+') rotate('+(angle*180/Math.PI+(i%2===0?-5:5))+')');
+ step.setAttribute('class','footfall');
+ step.style.setProperty('--cycle',cycle+'s');
+ step.style.setProperty('--delay',i*interval+'s');
+ steps.appendChild(step);
+}
+const winter=document.querySelector('.winter');
+for(let i=0;i<55;i++){
+ const flake=document.createElement('span');
+ flake.className='snowflake';
+ const values={'--x':Math.random()*100+'%','--size':(2+Math.random()*5)+'px','--alpha':(.25+Math.random()*.55).toFixed(2),'--duration':(9+Math.random()*13)+'s','--delay':(-Math.random()*22)+'s','--drift':(-45+Math.random()*90)+'px'};
+ Object.entries(values).forEach(([key,value])=>flake.style.setProperty(key,value));
+ winter.appendChild(flake);
+}
+function releaseMagic(button){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const rect=button.getBoundingClientRect();
+ const dust=document.querySelector('.magic-dust');
+ for(let i=0;i<18;i++){
+  const spark=document.createElement('span');
+  spark.className='magic-spark';spark.textContent='✦';
+  const angle=i*Math.PI*2/18, distance=35+Math.random()*65;
+  const values={'--x':rect.left+rect.width/2+'px','--y':rect.top+rect.height/2+'px','--dx':Math.cos(angle)*distance+'px','--dy':Math.sin(angle)*distance+'px','--size':(9+Math.random()*10)+'px'};
+  Object.entries(values).forEach(([key,value])=>spark.style.setProperty(key,value));
+  spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+  dust.appendChild(spark);
+ }
+}
+document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{
+ releaseMagic(button);
+ const next=document.getElementById(button.dataset.go);
+ document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=true;panel.classList.remove('reveal')});
+ next.hidden=false;next.classList.add('reveal');
+ const heading=next.querySelector('h2')||next.querySelector('button');
+ heading.tabIndex=-1;heading.focus({preventScroll:true});
+}));
+</script>
+</body>
+</html>
+
