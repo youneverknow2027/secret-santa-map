@@ -9,7 +9,7 @@
 .map{position:relative;isolation:isolate;width:min(940px,100%);min-height:650px;overflow:hidden;background:radial-gradient(ellipse at 48% 35%,#f8e6b9 0%,#e8c98c 55%,#bf9257 100%);border:1px solid #9a6e38;box-shadow:0 12px 55px #0009,inset 0 0 55px #81532577;padding:clamp(32px,7vw,80px) clamp(24px,8vw,95px);text-align:center}
 .map:before{content:"";position:absolute;inset:13px;border:2px solid #70451f88;outline:1px solid #70451f66;outline-offset:5px;pointer-events:none}
 .map:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-.engraving{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.22;pointer-events:none;color:#714621}
+.engraving{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.39;pointer-events:none;color:#714621}
 .corner{position:absolute;width:60px;height:60px;color:#70451f;opacity:.75}.tl{top:18px;left:18px}.tr{top:18px;right:18px;transform:scaleX(-1)}.bl{bottom:18px;left:18px;transform:scaleY(-1)}.br{bottom:18px;right:18px;transform:scale(-1)}
 .kicker{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:bold;color:#68431f}.crest{font-size:30px;margin:12px 0;color:#75451f}h1{font-weight:normal;font-size:clamp(2.4rem,7vw,5rem);line-height:1.04;margin:12px 0;color:#492b19;text-shadow:0 1px #fff3d3} .subtitle{font-style:italic;font-size:clamp(1rem,2.4vw,1.35rem);margin:14px 0 24px}.rule{display:flex;align-items:center;gap:12px;max-width:350px;margin:20px auto;color:#75451f}.rule:before,.rule:after{content:"";height:1px;background:currentColor;flex:1}
 .panel{max-width:650px;margin:auto}.panel p{font-size:clamp(1.05rem,2.3vw,1.3rem);line-height:1.65;margin:15px 0}.panel h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:normal;margin:12px 0}.panel[hidden]{display:none}
@@ -29,6 +29,13 @@ button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px s
 @keyframes footfall{0%{opacity:0}1.5%,5%{opacity:.9}8%,100%{opacity:0}}
 .winter,.magic-dust{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
 .snowflake{position:absolute;top:-20px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fffaf0;box-shadow:0 0 7px #fff9;opacity:var(--alpha);animation: snowfall var(--duration) linear var(--delay) infinite}
+.snowflake.ornate{background:none;box-shadow:none;border-radius:0;color:#e8f4ff;filter:drop-shadow(0 0 3px #718da9);opacity:.85}
+.ornate svg{width:100%;height:100%;animation:snow-turn 12s ease-in-out infinite alternate}
+@keyframes snow-turn{from{transform:rotate(-25deg)}to{transform:rotate(35deg)}}
+.stage-art{position:absolute;width:clamp(74px,14%,132px);height:auto;left:2%;top:34%;color:#68431f;opacity:.75;pointer-events:none}
+.map{padding-inline:clamp(24px,16%,150px)}
+.map[data-stage="clue1"] .stage-art,.map[data-stage="end"] .stage-art{left:auto;right:2%;top:37%}
+@media(max-width:700px){.map{padding-inline:24px}.stage-art,.map[data-stage="clue1"] .stage-art,.map[data-stage="end"] .stage-art{position:static;display:block;width:76px;margin:0 auto 8px;opacity:.8}}
 @keyframes snowfall{from{transform:translate(0,-20px)}to{transform:translate(var(--drift),calc(100vh + 40px))}}
 .crest{animation: candlelight 3s ease-in-out infinite alternate}
 @keyframes candlelight{from{text-shadow:0 0 3px #fff1bb}to{text-shadow:0 0 12px #fff5c8,0 0 24px #dca549}}
@@ -37,78 +44,58 @@ button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px s
 .reveal{animation: magical-appear .8s ease both}
 @keyframes magical-appear{0%{opacity:0;transform:translateY(8px);filter:blur(3px)}65%{opacity:1;filter:drop-shadow(0 0 9px #fff1b7)}100%{opacity:1;transform:translateY(0);filter:none}}
 @media(prefers-reduced-motion:reduce){.winter,.magic-dust,.map-tracks{display:none}}
-.scenery{display:none;position:absolute;top:0;left:0;width:100%;height:230px;pointer-events:none;z-index:-1}
-.scene{display:none}
-.map:not([data-stage="intro"]){padding-top:255px}
-.map:not([data-stage="intro"]) .scenery{display:block}
-.map[data-stage="clue1"] .forest,.map[data-stage="clue2"] .castle,.map[data-stage="end"] .night,.map[data-stage="clue3"] .hall{display:inline}
-.map[data-stage="clue1"]{background:radial-gradient(ellipse at 50% 30%,#e1e2b2,#d6c38c 60%,#b49a65)}
-.map[data-stage="clue2"]{background:radial-gradient(ellipse at 50% 30%,#f4dfb1,#dfbf8a 60%,#b58e65)}
-.map[data-stage="end"]{background:radial-gradient(ellipse at 50% 30%,#e3cfb9,#cfb08c 60%,#a78266)}
-.map[data-stage="clue3"]{background:radial-gradient(ellipse at 50% 30%,#eedbb5,#ddc295 60%,#b49470)}
-.map:not([data-stage="intro"]) h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:7px 0}
-.map:not([data-stage="intro"]) .crest,.map:not([data-stage="intro"]) .subtitle{display:none}
-.map:not([data-stage="intro"]) .rule{margin:12px auto}
-.map:not([data-stage="intro"]) .candles{top:230px}
-.map:not([data-stage="intro"]) .scenery{animation:scene-in .9s ease both}
-@keyframes scene-in{from{opacity:0}to{opacity:1}}
-@media(max-width:600px){.scenery{height:170px}.map:not([data-stage="intro"]){padding-top:190px}.map:not([data-stage="intro"]) .candles{top:170px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <g id="snow-arm" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 24V3 M24 8L20 12 24 16 28 12Z M24 17L18 13 M24 17L30 13 M24 5L21 8 M24 5L27 8"/></g>
+ <g id="snow-crystal"><use href="#snow-arm"/><use href="#snow-arm" transform="rotate(60 24 24)"/><use href="#snow-arm" transform="rotate(120 24 24)"/><use href="#snow-arm" transform="rotate(180 24 24)"/><use href="#snow-arm" transform="rotate(240 24 24)"/><use href="#snow-arm" transform="rotate(300 24 24)"/><circle cx="24" cy="24" r="3" fill="none" stroke="currentColor"/></g>
+</defs>
+</svg>
 <div class="winter" aria-hidden="true"></div>
 <div class="magic-dust" aria-hidden="true"></div>
 <main class="map" data-stage="intro">
-<svg class="scenery" viewBox="0 0 900 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg class="stage-art" viewBox="0 0 180 220" aria-hidden="true"><use id="stage-illustration" href="#art-tower"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
- <linearGradient id="forest-sky" x2="0" y2="1"><stop stop-color="#657d72"/><stop offset="1" stop-color="#d8d6a5"/></linearGradient>
- <linearGradient id="castle-sky" x2="0" y2="1"><stop stop-color="#8f9eaa"/><stop offset="1" stop-color="#f0d7a4"/></linearGradient>
- <linearGradient id="night-sky" x2="0" y2="1"><stop stop-color="#303954"/><stop offset="1" stop-color="#a3818c"/></linearGradient>
- <linearGradient id="hall-sky" x2="0" y2="1"><stop stop-color="#73594a"/><stop offset="1" stop-color="#d0aa75"/></linearGradient>
- <linearGradient id="scene-fade" x2="0" y2="1"><stop stop-color="#dfc18d" stop-opacity="0"/><stop offset="1" stop-color="#dfc18d"/></linearGradient>
- <g id="fir" stroke="#394a3d" stroke-width="1.5" stroke-linejoin="round"><path fill="#536b52" d="M0 0L-15 28 -7 25 -25 52 -13 48 -34 78 34 78 13 48 25 52 7 25 15 28Z"/><path fill="#ced2aa" stroke="none" d="M0 0L-12 23 0 19 12 23Z M-10 34L-20 47 0 42 20 47 10 34 0 39Z M-19 57L-28 71 0 64 28 71 19 57 0 61Z"/><path d="M0 75V90" stroke="#624c35" stroke-width="5"/></g>
- <g id="spire" stroke="#493a35" stroke-width="2" stroke-linejoin="round"><path fill="#a58d75" d="M-19 0V-80H19V0Z"/><path fill="#55505a" d="M-25 -80L0 -135 25 -80Z"/><path fill="#e2bb72" d="M-6 -44V-58Q0 -70 6 -58V-44Z"/><path d="M-16 -75H16 M-16 -37H16 M0 -135V-145" fill="none"/></g>
- <g id="arch" stroke="#604a3b" stroke-width="3"><path fill="#aa8969" d="M0 215V82Q0 33 60 8Q120 33 120 82V215Z"/><path fill="#725541" d="M15 215V85Q15 45 60 26Q105 45 105 85V215Z"/><path d="M25 215V87Q25 54 60 39Q95 54 95 87V215" fill="none"/></g>
+ <g id="art-tower" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round">
+  <use href="#gothic-tower" transform="translate(90 187) scale(1.15)"/>
+  <use href="#gothic-tower" transform="translate(40 192) scale(.66)"/>
+  <use href="#gothic-tower" transform="translate(139 192) scale(.72)"/>
+  <path d="M12 202Q88 194 168 202 M23 207Q91 201 156 207"/>
+ </g>
+ <g id="art-owl" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M20 183Q81 165 158 177 M29 188Q88 173 151 182 M39 181L21 158 M136 176L158 151 M145 170L145 155 M30 167L18 163"/>
+  <path d="M51 78L48 39 69 55Q90 46 112 55L133 39 128 79Q143 124 120 156L106 174H73L58 154Q38 120 51 78Z" fill="url(#ink-hatch)"/>
+  <path d="M54 76Q69 51 90 76Q111 51 126 76Q128 103 103 107L90 99 77 107Q51 101 54 76Z" fill="#dfc18d"/>
+  <circle cx="72" cy="82" r="13"/><circle cx="108" cy="82" r="13"/><circle cx="72" cy="82" r="5" fill="currentColor"/><circle cx="108" cy="82" r="5" fill="currentColor"/>
+  <path d="M84 94L90 107 96 94 M51 98Q69 116 64 148 M129 98Q111 116 116 148 M72 120l7 6 7-6 M94 120l7 6 7-6 M78 138l7 6 7-6 M85 155l6 5 6-5 M73 171l-4 9 10-5 M107 171l4 9-10-5"/>
+ </g>
+ <g id="art-wand" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(32 90 110)">
+   <path d="M83 183Q79 175 84 164L87 97 90 28 93 97 96 164Q101 175 97 183Z" fill="url(#ink-hatch)"/>
+   <path d="M90 34V104 M86 111Q91 118 94 124 M85 123Q91 130 95 136 M85 135Q92 142 95 148 M84 148Q91 155 96 161 M83 161Q90 168 98 174"/>
+   <path d="M82 103Q90 98 98 103L97 110Q90 106 83 110Z M80 177Q90 171 100 177L99 185 90 192 81 185Z" fill="url(#roof-hatch)"/>
+   <path d="M85 183L90 187 95 183 90 179Z M86 95L90 88 94 95 90 101Z"/>
+  </g>
+  <path d="M124 24l3 9 10 3-10 3-3 10-3-10-10-3 10-3Z M145 43l2 5 6 2-6 2-2 6-2-6-6-2 6-2Z M103 17l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  <path d="M117 53Q105 52 102 42 M135 28Q145 21 148 12 M32 192Q51 198 64 190" stroke-width=".85"/>
+ </g>
+ <g id="art-cauldron" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M35 88Q38 97 45 100Q39 151 75 164Q90 173 107 164Q141 151 135 100Q142 97 145 88Z" fill="url(#ink-hatch)"/>
+  <ellipse cx="90" cy="88" rx="55" ry="12" fill="#dfc18d"/><ellipse cx="90" cy="87" rx="46" ry="6" fill="url(#roof-hatch)"/>
+  <path d="M35 104Q18 99 20 113Q22 124 43 121 M145 104Q162 99 160 113Q158 124 137 121 M61 157l-7 19 13-1 9-13 M119 157l7 19-13-1-9-13"/>
+  <path d="M50 116Q52 141 69 149 M58 114Q60 133 72 141 M75 156Q93 161 107 152 M62 74Q46 57 67 46T70 20 M87 73Q76 56 93 43T95 15 M113 73Q104 58 121 51"/>
+  <path d="M36 185Q90 179 144 185 M49 190H133" stroke-width=".9"/>
+ </g>
+ <g id="art-door" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M28 190V86Q28 39 90 17Q152 39 152 86V190Z M36 190V88Q36 48 90 28Q144 48 144 88V190Z" fill="url(#stonework)"/>
+  <path d="M48 190V89Q48 56 90 39Q132 56 132 89V190Z" fill="url(#ink-hatch)"/>
+  <path d="M60 187V89Q60 63 90 49Q120 63 120 89V187 M76 187V67 M91 187V50 M105 187V67 M53 193H127 M23 199H157"/>
+  <circle cx="111" cy="125" r="4"/><path d="M80 91l10-17 10 17-10 16Z"/>
+ </g>
 </defs>
-<g class="scene forest">
- <path fill="url(#forest-sky)" d="M0 0H900V230H0Z"/>
- <circle cx="640" cy="48" r="28" fill="#efe5b6" opacity=".8"/>
- <path fill="#82917a" d="M0 122L85 59 145 100 245 48 330 99 425 67 535 119 660 72 770 104 850 60 900 91V230H0Z"/>
- <path fill="#aeb495" d="M0 148Q130 109 260 145T520 140T900 130V230H0Z"/>
- <g opacity=".8"><use href="#fir" transform="translate(40 43) scale(1.6)"/><use href="#fir" transform="translate(115 74) scale(1.25)"/><use href="#fir" transform="translate(185 88) scale(1.1)"/><use href="#fir" transform="translate(260 101) scale(.9)"/><use href="#fir" transform="translate(635 101) scale(.9)"/><use href="#fir" transform="translate(710 76) scale(1.3)"/><use href="#fir" transform="translate(795 52) scale(1.6)"/><use href="#fir" transform="translate(875 34) scale(1.9)"/></g>
- <path fill="#d5d5b3" d="M0 190Q180 160 365 187Q480 201 600 177Q770 153 900 174V230H0Z"/>
- <path fill="#bda989" d="M430 230Q510 207 435 188Q396 175 461 157Q412 177 473 187Q574 203 540 230Z"/>
- <path d="M30 204Q145 185 260 204 M650 202Q770 177 885 194" fill="none" stroke="#819075" stroke-width="2"/>
-</g>
-<g class="scene castle">
- <path fill="url(#castle-sky)" d="M0 0H900V230H0Z"/>
- <path fill="#9ba4a0" d="M0 135L90 74 150 102 230 62 325 116 425 83 530 124 690 72 790 108 900 64V230H0Z"/>
- <path fill="#66776e" d="M0 161Q145 101 275 148T540 145T900 132V230H0Z"/>
- <g stroke="#493a35" stroke-width="2"><path fill="#ad967e" d="M300 176V104H600V176Z"/><path fill="#59535b" d="M288 105L320 79H580L612 105Z"/><use href="#spire" transform="translate(310 174) scale(.86)"/><use href="#spire" transform="translate(390 170) scale(1.12)"/><use href="#spire" transform="translate(510 170) scale(1.3)"/><use href="#spire" transform="translate(593 175) scale(.88)"/></g>
- <g fill="#e5c27c" stroke="#594438" stroke-width="1.5"><path d="M340 136V122Q345 112 350 122V136Z M360 136V122Q365 112 370 122V136Z M435 136V121Q441 111 447 121V136Z M460 136V121Q466 111 472 121V136Z M550 136V122Q555 112 560 122V136Z"/></g>
- <path fill="#c6c5a5" d="M0 187Q150 156 300 183T620 183T900 173V230H0Z"/>
- <path d="M0 209Q140 178 275 201 M625 203Q760 174 900 194" fill="none" stroke="#88917e" stroke-width="2"/>
-</g>
-<g class="scene night">
- <path fill="url(#night-sky)" d="M0 0H900V230H0Z"/>
- <g fill="#f3d9a0"><circle cx="180" cy="37" r="2"/><circle cx="230" cy="65" r="1.5"/><circle cx="690" cy="30" r="2"/><circle cx="750" cy="64" r="1.6"/><path d="M115 35l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z M785 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
- <circle cx="650" cy="48" r="24" fill="#f5dca0"/><circle cx="660" cy="40" r="22" fill="#67566d"/>
- <path fill="#494956" d="M0 150L100 87 175 125 270 72 360 134 520 103 635 137 765 83 900 128V230H0Z"/>
- <path fill="#71616a" d="M0 180Q140 131 290 174T590 160T900 151V230H0Z"/>
- <g fill="none" stroke="#e1bd79" stroke-width="2" stroke-dasharray="3 7"><path d="M60 210Q220 152 340 187T560 174T835 186"/><path d="M140 230Q350 170 470 208T730 200"/></g>
- <g fill="#ead096"><path d="M450 46l5 14 15 5-15 5-5 15-5-15-15-5 15-5Z"/></g>
-</g>
-<g class="scene hall">
- <path fill="url(#hall-sky)" d="M0 0H900V230H0Z"/>
- <g opacity=".75"><use href="#arch" transform="translate(10 -18) scale(1.2)"/><use href="#arch" transform="translate(170 4) scale(.95)"/><use href="#arch" transform="translate(760 -18) scale(1.2)"/><use href="#arch" transform="translate(615 4) scale(.95)"/></g>
- <path fill="#ae8d6b" d="M0 183L450 142 900 183V230H0Z"/>
- <g stroke="#765c48" stroke-width="1.5" fill="none"><path d="M0 215L450 142 900 215 M170 230L450 142 730 230 M340 230L450 142 560 230 M0 190H900 M0 210H900"/></g>
- <use href="#arch" transform="translate(378 -23) scale(1.2)"/>
- <path fill="#513c30" stroke="#d1a96e" stroke-width="2" d="M402 215V82Q402 48 450 27Q498 48 498 82V215Z"/>
- <g stroke="#9e7954" fill="none" stroke-width="2"><path d="M420 210V75 M437 210V51 M455 210V44 M475 210V66"/></g>
- <circle cx="481" cy="142" r="5" fill="#e0b970"/>
-</g>
-<path fill="url(#scene-fade)" d="M0 190H900V230H0Z" pointer-events="none"/>
 </svg>
 <div class="candles" aria-hidden="true">
 <span class="candle" style="--left:4%;--top:22%;--width:13px;--speed:4s;--delay:-1s"></span>
@@ -119,10 +106,45 @@ button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px s
 <span class="candle" style="--left:82%;--top:9%;--width:11px;--speed:5s;--delay:-1s"></span>
 </div>
 <svg class="engraving" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><pattern id="tiles" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 0H36V36H0Z M0 18H36 M18 0V36" fill="none" stroke="currentColor" stroke-width=".7"/></pattern><g id="tower"><path d="M0 110V35L23 0 46 35V110Z M-5 35H51 M8 35V110 M38 35V110 M16 52Q23 41 30 52V67H16Z M16 79Q23 68 30 79V94H16Z" fill="none" stroke="currentColor" stroke-width="2"/></g></defs>
-<path d="M0 200L120 200 120 270 180 270 180 380 70 380 70 470 0 470Z M900 130H790V215H735V335H840V450H900Z M0 550H110V500H220V620H340V700H0Z M900 530H770V485H680V605H580V700H900Z" fill="url(#tiles)" stroke="currentColor" stroke-width="4"/>
-<g fill="none" stroke="currentColor" stroke-width="2"><path d="M0 180H140V250H195V395H85V485H0 M900 110H775V200H720V350H825V465H900 M0 535H95V485H235V605H355V700 M900 515H785V470H665V590H565V700"/><path d="M20 420Q90 400 150 445T300 470 M900 395Q825 370 760 405T610 430" stroke-dasharray="5 5"/></g>
-<use href="#tower" x="30" y="65"/><use href="#tower" x="818" y="8"/><use href="#tower" x="100" y="565"/><use href="#tower" x="755" y="555"/>
+<defs>
+ <pattern id="ink-hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L4 6 M2 -2L7 3" stroke="currentColor" stroke-width=".65" fill="none"/></pattern>
+ <pattern id="roof-hatch" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H6 M0 3H6 M2 0L0 5 M5 0L3 5" stroke="currentColor" stroke-width=".65" fill="none"/></pattern>
+ <pattern id="stonework" width="18" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H18 M0 5H18 M5 0V5 M13 5V10" stroke="currentColor" stroke-width=".6" fill="none"/></pattern>
+ <g id="gothic-window" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M0 20V8Q0 3 6 0Q12 3 12 8V20Z M3 20V8Q3 5 6 3Q9 5 9 8V20 M6 4V20 M2 11H10"/></g>
+ <g id="gothic-tower" stroke="currentColor" stroke-linejoin="round">
+  <path d="M-22 0V-76L0 -86 22 -76V0Z" fill="url(#stonework)" stroke-width="1.8"/>
+  <path d="M-26 -76L0 -137 26 -76 0 -84Z" fill="url(#roof-hatch)" stroke-width="1.8"/>
+  <path d="M0 -137V-145 M-4 -141H4 M0 -133V-84 M-21 -72L0 -80 21 -72 M0 -80V0 M-25 -5L0 2 25 -5" fill="none" stroke-width="1.2"/>
+  <path d="M-22 -76L0 -84V0L-22 -6Z" fill="url(#ink-hatch)" stroke-width=".8"/>
+  <use href="#gothic-window" transform="translate(-16 -63) scale(.8)"/>
+  <use href="#gothic-window" transform="translate(5 -65) scale(.95)"/>
+  <use href="#gothic-window" transform="translate(5 -33) scale(.95)"/>
+  <path d="M-22 -38L0 -45 22 -38 M-22 -34L0 -41 22 -34 M-29 1L0 9 29 1" fill="none" stroke-width="1.2"/>
+ </g>
+ <g id="map-stairs" stroke="currentColor" fill="none" stroke-width="1"><path d="M0 0H34V42H0Z M4 0V42 M30 0V42 M4 6H30 M4 12H30 M4 18H30 M4 24H30 M4 30H30 M4 36H30"/></g>
+</defs>
+<g fill="none" stroke="currentColor" stroke-linejoin="round">
+ <g stroke-width="1.5">
+  <path d="M0 185H108V242H155V317H111V394H0 M0 194H99V251H146V308H102V385H0 M900 148H806V216H761V296H808V376H900 M900 157H815V225H770V287H817V367H900"/>
+  <path d="M0 510H87V476H174V528H230V611H298V700 M0 519H96V485H165V537H221V620H289V700 M900 490H812V455H741V515H678V604H605V700 M900 499H803V464H750V524H687V613H614V700"/>
+ </g>
+ <g stroke-width=".8">
+  <path d="M0 202H91V259H137V300H94V377H0 M900 165H823V233H779V279H825V359H900 M0 527H104V493H157V545H213V628H281V700 M900 507H795V472H758V532H695V621H622V700"/>
+  <path d="M18 224Q64 215 79 267T60 347Q37 370 8 354 M882 186Q840 185 841 240T854 318Q871 337 900 328" stroke-dasharray="2 4"/>
+  <path d="M0 430Q48 403 87 430T154 461Q181 463 208 444 M0 437Q48 410 87 437T154 468Q181 470 208 451 M900 414Q854 390 817 413T751 444Q719 446 700 430 M900 421Q854 397 817 420T751 451Q719 453 700 437"/>
+  <path d="M22 464Q68 440 101 463T174 489 M878 450Q832 427 799 449T730 476" stroke-dasharray="3 4"/>
+ </g>
+</g>
+<g fill="url(#ink-hatch)" stroke="currentColor" stroke-width="1">
+ <path d="M0 185H108V194H0Z M99 194H108V242H99Z M146 251H155V317H146Z M102 385H111V394H0V385Z M806 148H900V157H815V216H806Z M761 216H770V296H761Z M808 367H900V376H808Z"/>
+ <path d="M0 510H87V519H0Z M87 476H174V485H96Z M221 611H298V620H230Z M812 455H900V464H812Z M678 604H687V613H614V604Z"/>
+</g>
+<use href="#map-stairs" transform="translate(102 326) rotate(12) scale(.65)"/>
+<use href="#map-stairs" transform="translate(772 309) rotate(-12) scale(.65)"/>
+<g fill="none" stroke="currentColor" stroke-width=".8">
+ <path d="M12 600Q52 565 93 594T153 641 M12 606Q52 571 93 600T153 647 M748 645Q790 588 830 610T900 570 M748 651Q790 594 830 616T900 576"/>
+ <path d="M260 680Q315 652 355 671T430 679 M470 679Q517 655 554 673T625 680" stroke-dasharray="3 4"/>
+</g>
 </svg>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><g id="orn" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 57V2H57 M7 48V7H48 M9 30C36 30 30 9 30 9 M12 24C25 24 24 12 24 12 M8 40Q30 42 39 15Q42 8 52 9 M15 8Q8 25 15 34 M32 12Q38 22 47 17"/></g></defs></svg>
 <svg class="corner tl" viewBox="0 0 60 60"><use href="#orn"/></svg><svg class="corner tr" viewBox="0 0 60 60"><use href="#orn"/></svg><svg class="corner bl" viewBox="0 0 60 60"><use href="#orn"/></svg><svg class="corner br" viewBox="0 0 60 60"><use href="#orn"/></svg>
@@ -205,6 +227,14 @@ for(let i=0;i<55;i++){
  Object.entries(values).forEach(([key,value])=>flake.style.setProperty(key,value));
  winter.appendChild(flake);
 }
+for(let i=0;i<5;i++){
+ const flake=document.createElement('span');
+ flake.className='snowflake ornate';
+ flake.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#snow-crystal"/></svg>';
+ const values={'--x':(i*19+4)+'%','--size':(19+Math.random()*12)+'px','--alpha':'.85','--duration':(16+Math.random()*9)+'s','--delay':(-Math.random()*24)+'s','--drift':(-65+Math.random()*100)+'px'};
+ Object.entries(values).forEach(([key,value])=>flake.style.setProperty(key,value));
+ winter.appendChild(flake);
+}
 function releaseMagic(button){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const rect=button.getBoundingClientRect();
@@ -222,7 +252,9 @@ function releaseMagic(button){
 document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{
  releaseMagic(button);
  const next=document.getElementById(button.dataset.go);
+ const illustrations={intro:'tower',clue1:'owl',clue2:'wand',end:'cauldron',clue3:'door'};
  document.querySelector('.map').dataset.stage=next.id;
+ document.getElementById('stage-illustration').setAttribute('href','#art-'+illustrations[next.id]);
  document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=true;panel.classList.remove('reveal')});
  next.hidden=false;next.classList.add('reveal');
  const heading=next.querySelector('h2')||next.querySelector('button');
@@ -231,4 +263,6 @@ document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('
 </script>
 </body>
 </html>
+
+
 
