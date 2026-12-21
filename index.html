@@ -68,6 +68,11 @@ button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px s
 .folded-map.opening .cover-action{opacity:0;pointer-events:none}
 .cover-leaf:before{content:"";position:absolute;inset:10px;border:1px solid #79502c88;pointer-events:none;z-index:1}
 @media(prefers-reduced-motion:reduce){.cover-leaf{transition:none!important}}
+.riddle-form{display:grid;justify-items:center;gap:10px;margin:20px auto 0;max-width:380px}
+.riddle-form input{width:100%;font:inherit;color:#392516;background:#f7e3b9;border:1px solid #805735;border-radius:7px 2px 7px 2px;padding:12px 15px}
+.riddle-form input:focus-visible{outline:2px solid #69431f;outline-offset:3px}
+.riddle-form button{margin:2px 0}
+.riddle-feedback{min-height:1.5em;color:#70411f;font-style:italic}
 .map{border-radius:9px 5px 12px 7px}
 .folded-map{perspective:1800px;border-radius:inherit}
 .cover-leaf{transition:transform 1.65s cubic-bezier(.36,.02,.18,1),opacity .65s ease-in 1s;box-shadow:inset 0 0 42px #76502388}
@@ -132,6 +137,22 @@ button.secondary:hover{background:#d9b67d88}
   <path d="M35 104Q18 99 20 113Q22 124 43 121 M145 104Q162 99 160 113Q158 124 137 121 M61 157l-7 19 13-1 9-13 M119 157l7 19-13-1-9-13"/>
   <path d="M50 116Q52 141 69 149 M58 114Q60 133 72 141 M75 156Q93 161 107 152 M62 74Q46 57 67 46T70 20 M87 73Q76 56 93 43T95 15 M113 73Q104 58 121 51"/>
   <path d="M36 185Q90 179 144 185 M49 190H133" stroke-width=".9"/>
+ </g>
+ <g id="art-cat" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M56 74L51 39 71 53Q90 47 108 54L129 39 124 75Q133 98 118 110Q138 134 125 164L110 177H65Q45 173 49 150L59 112Q44 98 56 74Z" fill="url(#ink-hatch)"/>
+  <path d="M55 75Q88 60 124 75Q128 99 104 108Q88 115 70 106Q52 97 55 75Z" fill="#dfc18d"/>
+  <path d="M64 82q9-7 17 0q-8 7-17 0 M98 82q9-7 17 0q-8 7-17 0 M73 79v6 M106 79v6 M85 92l5 4 5-4Z M90 96q-3 8-11 5 M90 96q3 8 11 5"/>
+  <path d="M76 95L47 91 M75 99L46 101 M104 95l29-4 M105 99l29 2 M67 112Q73 136 67 171 M106 112Q101 140 107 171 M59 177q6-8 15 0 M99 177q7-8 16 0 M121 147Q151 132 151 155Q150 176 126 177" stroke-width="1.2"/>
+ </g>
+ <g id="art-stag" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M37 134Q53 122 73 125L104 121 117 96 114 77 125 64 137 70 146 83 136 89 128 88 124 105 120 132 108 146 101 176 94 181 94 170 99 143 78 146 67 162 56 181 48 183 49 174 59 145 47 140 39 150 28 152Z"/>
+  <path d="M118 74L104 57 94 34 85 25 M104 57L102 34 96 19 M100 47L86 42 79 31 M120 69L120 46 128 28 127 14 M121 48L138 37 144 21 M128 31L139 24 M114 82L105 74 99 75 110 86 M133 78h3"/>
+  <path d="M48 132Q70 137 91 129 M63 140l15-6 M108 136l-6 10 M31 155q38 36 83 28" stroke-width="1"/>
+ </g>
+ <g id="art-hourglass" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="90" cy="33" rx="34" ry="10"/><ellipse cx="90" cy="184" rx="34" ry="10"/>
+  <path d="M62 36Q58 67 85 103Q58 142 62 181 M118 36Q122 67 95 103Q122 142 118 181 M66 52Q76 74 90 91Q104 74 114 52 M66 169Q78 150 90 138Q102 150 114 169Z" fill="url(#ink-hatch)"/>
+  <path d="M90 105v28 M52 38v143 M128 38v143 M47 38Q90 50 133 38 M47 180Q90 192 133 180 M52 28Q90 12 128 28 M52 190Q90 206 128 190" stroke-width="1.4"/>
  </g>
  <g id="art-door" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round">
   <path d="M28 190V86Q28 39 90 17Q152 39 152 86V190Z M36 190V88Q36 48 90 28Q144 48 144 88V190Z" fill="url(#stonework)"/>
@@ -208,7 +229,19 @@ button.secondary:hover{background:#d9b67d88}
 <h2>Подсказка № 1</h2>
 <p>В этой укромной комнатке трудятся эльфы СМ. Они редко появляются в общем пространстве, зато день и ночь, не покладая рук, решают самые разные задачки для простых смертных.</p>
 <p>Прислушайся… Возможно, за потайной дверью уже шуршит праздничная обёртка. ✨</p>
-<button data-go="clue2">Найти вторую подсказку ✦</button>
+<button data-go="riddle2">Найти вторую подсказку ✦</button>
+</section>
+<section class="panel" id="riddle2" hidden>
+<div class="steps">Испытание перед второй подсказкой</div>
+<h2>Загадка каменной армии</h2>
+<p>Долгие годы мои воины стояли вдоль стен. Они не спали, не ели и не задавали вопросов.</p>
+<p>Но в час опасности я приказала им защищать замок. Кто я?</p>
+<form class="riddle-form" data-riddle="mcgonagall" data-target="clue2">
+ <label for="answer-mcgonagall">Твой ответ, Катя</label>
+ <input id="answer-mcgonagall" name="answer" type="text" autocomplete="off" required placeholder="Введи ответ">
+ <button type="submit">Проверить ответ ✦</button>
+ <div class="riddle-feedback" aria-live="polite"></div>
+</form>
 </section>
 <section class="panel" id="clue2" hidden>
 <div class="steps">Вторая отметка на карте</div>
@@ -222,7 +255,19 @@ button.secondary:hover{background:#d9b67d88}
 <h2>Карта открыта!</h2>
 <p>«Требую, чтобы появилась комната, в которой спрятан мой подарок!»</p>
 <p>Теперь за тобой следуют только добрые следы волшебства. Пусть поиски приведут тебя к праздничному сюрпризу!</p>
-<button data-go="clue3">Открыть подсказку № 3 ✦</button>
+<button data-go="riddle">Открыть подсказку № 3 ✦</button>
+</section>
+<section class="panel" id="riddle" hidden>
+<div class="steps">Испытание перед потайной дверью</div>
+<h2>Загадка времени</h2>
+<p>Я ношу часы, хотя сам не умею опаздывать. Со мной можно оказаться на двух уроках почти одновременно.</p>
+<p>Один поворот возвращает час, но изменить прошлое сложнее, чем кажется. Что я?</p>
+<form class="riddle-form" id="riddle-form" data-riddle="time" data-target="clue3">
+ <label for="riddle-answer">Твой ответ, Катя</label>
+ <input id="riddle-answer" name="answer" type="text" autocomplete="off" required placeholder="Введи ответ">
+ <button type="submit">Проверить ответ ✦</button>
+ <div class="riddle-feedback" id="riddle-feedback" aria-live="polite"></div>
+</form>
 </section>
 <section class="panel" id="clue3" hidden>
 <div class="steps">Третья отметка на карте</div>
@@ -529,6 +574,12 @@ const openMap=document.getElementById('open-folded-map');
 intro.inert=true;
 function restoreFoldedMap(){
  intro.inert=true;
+ document.querySelectorAll('.riddle-form').forEach(form=>{
+  form.reset();
+  form.dataset.attempts='0';
+  form.querySelector('.riddle-feedback').textContent='';
+  form.querySelector('input').removeAttribute('aria-invalid');
+ });
  document.querySelector('.map').classList.remove('map-open');
  foldedMap.classList.remove('opening');
  foldedMap.hidden=false;
@@ -600,10 +651,10 @@ function releaseMagic(button){
   dust.appendChild(spark);
  }
 }
-document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{
- releaseMagic(button);
- const next=document.getElementById(button.dataset.go);
- const illustrations={intro:'tower',clue1:'owl',clue2:'wand',end:'cauldron',clue3:'door'};
+function goToPanel(id,trigger){
+ if(trigger)releaseMagic(trigger);
+ const next=document.getElementById(id);
+ const illustrations={intro:'tower',clue1:'owl',riddle2:'cat',clue2:'wand',end:'cauldron',riddle:'hourglass',clue3:'door'};
  document.querySelector('.map').dataset.stage=next.id;
  document.getElementById('stage-illustration').setAttribute('href','#art-'+illustrations[next.id]);
  document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=true;panel.classList.remove('reveal')});
@@ -611,7 +662,54 @@ document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('
  if(next===intro){restoreFoldedMap();return}
  const heading=next.querySelector('h2')||next.querySelector('button');
  heading.tabIndex=-1;heading.focus({preventScroll:true});
-}));
+}
+document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>goToPanel(button.dataset.go,button)));
+const answers={
+ mcgonagall:['макгонагалл','mcgonagall'],
+ time:['маховик времени','маховик','хроноворот','поворотник времени','time turner','time-turner','timeturner']
+};
+function normalizeAnswer(value){
+ return value.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9 -]/gi,'').trim().split(' ').filter(Boolean).join(' ');
+}
+function editDistance(a,b){
+ let previous=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const current=[i];
+  for(let j=1;j<=b.length;j++){
+   current[j]=Math.min(current[j-1]+1,previous[j]+1,previous[j-1]+(a[i-1]===b[j-1]?0:1));
+  }
+  previous=current;
+ }
+ return previous[b.length];
+}
+function isCorrectAnswer(key,value){
+ const normalized=normalizeAnswer(value);
+ if(answers[key].includes(normalized))return true;
+ if(key!=='mcgonagall')return false;
+ const surname=normalized.split(' ').filter(word=>!['профессор','профессора','минерва','проф','профессорка'].includes(word)).join(' ');
+ return surname==='mcgonagall'||(surname.length>=8&&surname.length<=14&&surname.startsWith('мак')&&editDistance(surname,'макгонагалл')<=3);
+}
+document.querySelectorAll('.riddle-form').forEach(form=>{
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const input=form.querySelector('input'), feedback=form.querySelector('.riddle-feedback');
+  const key=form.dataset.riddle;
+  if(isCorrectAnswer(key,input.value)){
+   feedback.textContent='';
+   form.dataset.attempts='0';
+   goToPanel(form.dataset.target,form.querySelector('button'));
+   return;
+  }
+  const attempts=Number(form.dataset.attempts||0)+1;
+  form.dataset.attempts=String(attempts);
+  feedback.textContent=attempts>=3
+   ? (key==='mcgonagall'?'Подсказка — эта профессор преподавала трансфигурацию.':'Подсказка — этот предмет носила Гермиона, чтобы успевать на занятия.')
+   : 'Чары пока не сработали. Попробуй ещё раз.';
+  input.setAttribute('aria-invalid','true');
+  input.focus();
+ });
+ form.querySelector('input').addEventListener('input',event=>event.target.removeAttribute('aria-invalid'));
+});
 </script>
 </body>
 </html>
