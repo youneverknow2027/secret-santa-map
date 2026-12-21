@@ -51,10 +51,10 @@ button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px s
 .cover-leaf.left{left:0;transform-origin:left center;border-right:1px solid #6f4928}
 .cover-leaf.right{right:0;transform-origin:right center;border-left:1px solid #6f4928}
 .cover-print{position:absolute;top:0;width:200%;height:100%;color:#674322}
-.cover-print .mobile-cover{display:none}
+.cover-print.mobile-print{display:none}
 @media(max-width:600px){
- .cover-print .desktop-cover{display:none}
- .cover-print .mobile-cover{display:inline}
+ .cover-print.desktop-print{display:none}
+ .cover-print.mobile-print{display:block}
  .cover-action{bottom:max(5%,12px)}
  .cover-action button{font-size:1.05rem;padding:15px 25px;margin:0 0 8px}
 }
@@ -158,7 +158,8 @@ button.secondary:hover{background:#d9b67d88}
  <g id="gothic-tower" stroke="currentColor" stroke-linejoin="round">
   <path d="M-22 0V-76L0 -86 22 -76V0Z" fill="url(#stonework)" stroke-width="1.8"/>
   <path d="M-26 -76L0 -137 26 -76 0 -84Z" fill="url(#roof-hatch)" stroke-width="1.8"/>
-  <path d="M0 -137V-145 M-4 -141H4 M0 -133V-84 M-21 -72L0 -80 21 -72 M0 -80V0 M-25 -5L0 2 25 -5" fill="none" stroke-width="1.2"/>
+  <path d="M0 -137q-3-4 0-8q3 4 0 8Z" fill="currentColor" stroke-width=".8"/>
+  <path d="M0 -133V-84 M-21 -72L0 -80 21 -72 M0 -80V0 M-25 -5L0 2 25 -5" fill="none" stroke-width="1.2"/>
   <path d="M-22 -76L0 -84V0L-22 -6Z" fill="url(#ink-hatch)" stroke-width=".8"/>
   <use href="#gothic-window" transform="translate(-16 -63) scale(.8)"/>
   <use href="#gothic-window" transform="translate(5 -65) scale(.95)"/>
@@ -338,6 +339,19 @@ button.secondary:hover{background:#d9b67d88}
   <path d="M27 55Q41 60 55 55 M25 68H57 M21 72H61"/>
  </g>
  <g id="cover-sole" fill="#61341e"><use href="#sole" transform="rotate(-90) scale(.34)"/></g>
+ <g id="cover-spire" stroke="#694423" stroke-linejoin="round" fill="none" stroke-width="1.5">
+  <path d="M-17 0V-64Q0-72 17-64V0Q0 8-17 0Z" fill="#d9bc89"/>
+  <path d="M-17-64Q-9-76-5-92Q-2-104 0-113Q2-104 5-92Q9-76 17-64Q0-57-17-64Z" fill="url(#roof-hatch)"/>
+  <path d="M0-113q-3-3 0-7q3 4 0 7Z" fill="#795038" stroke-width=".8"/>
+  <path d="M-19-65Q0-56 19-65 M-18-60Q0-51 18-60 M-17-20Q0-12 17-20 M-17-16Q0-8 17-16 M-10-72Q-3-89 0-106 M10-72Q3-89 0-106" stroke-width="1.1"/>
+  <path d="M-17-57Q-10-53-5-53V3Q-12 2-17 0Z" fill="url(#cover-masonry)" stroke-width=".8"/>
+  <use href="#gothic-window" transform="translate(-10 -46) scale(.62 .9)"/>
+  <use href="#gothic-window" transform="translate(2 -48) scale(.85 1.05)"/>
+  <path d="M-13-7Q0-1 13-7 M-13-55Q0-49 13-55" stroke-width=".8"/>
+ </g>
+ <path id="cover-ribbon-line" d="M345 145Q450 128 555 145"/>
+ <path id="cover-title-line" d="M357 388Q450 376 543 388"/>
+ <path id="cover-title-line-two" d="M354 417Q450 405 546 417"/>
  <path id="cover-walk-a" d="M18 127Q98 99 128 165T222 223Q263 238 270 290 M13 410Q95 390 121 348T224 318 M67 645Q132 568 210 590T322 560 M579 62Q652 105 707 81T887 118 M609 551Q657 502 710 521T881 469 M625 653Q707 596 759 627T893 606"/>
  <symbol id="cover-map" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice">
   <rect width="900" height="700" fill="#d9bc89"/>
@@ -355,33 +369,63 @@ button.secondary:hover{background:#d9b67d88}
    <path d="M278 135Q308 113 337 134T390 133Q414 109 450 130Q486 109 510 133T563 134Q592 113 622 135Q607 143 589 142Q599 157 577 160Q560 145 538 151Q512 171 486 153Q467 144 450 155Q433 144 414 153Q388 171 362 151Q340 145 323 160Q301 157 311 142Q293 143 278 135Z"/>
    <path d="M285 135Q310 121 337 140 M615 135Q590 121 563 140 M315 144Q329 137 345 145 M585 144Q571 137 555 145"/>
   </g>
-  <text x="450" y="144" text-anchor="middle" fill="#68431f" font-family="Georgia,serif" font-size="17" font-style="italic" letter-spacing="2">Тайный Санта</text>
+  <text text-anchor="middle" fill="#68431f" font-family="Georgia,serif" font-size="17" font-style="italic" letter-spacing="2"><textPath href="#cover-ribbon-line" startOffset="50%">Тайный Санта</textPath></text>
   </g>
-  <g id="cover-emblem">
-  <g stroke="#694423" fill="none">
-   <path d="M294 421L450 494 606 421 450 347Z" fill="url(#stonework)" stroke-width="2"/>
-   <path d="M294 421V384L450 309 606 384V421L450 494Z" fill="url(#stonework)" stroke-width="2"/>
-   <path d="M310 377L450 312 590 377 450 447Z" fill="#733d2b" stroke-width="2"/>
-   <use href="#gothic-tower" transform="translate(316 399) scale(.8)"/>
-   <use href="#gothic-tower" transform="translate(584 399) scale(.8)"/>
-   <use href="#gothic-tower" transform="translate(380 357) scale(.65)"/>
-   <use href="#gothic-tower" transform="translate(520 357) scale(.65)"/>
-   <use href="#gothic-tower" transform="translate(450 488) scale(.67)"/>
-   <path d="M295 394L450 466 605 394 M295 400L450 472 605 400 M295 415L450 487 605 415" stroke-width="1.3"/>
-   <path d="M310 407L438 467V481L310 421Z M462 467L590 407V421L462 481Z" fill="url(#cover-masonry)" stroke-width="1"/>
-   <path d="M314 392v-8l7 3v8l8 4v-8l7 3v8l8 4v-8l7 3v8l8 4v-8l7 3v8l8 4v-8l7 3v8l8 4v-8l7 3v8l8 4v-8l7 3v8l8 4v-8l7 3v8l8 4v-8l7 3v8" stroke-width="1.2"/>
-   <path d="M586 392v-8l-7 3v8l-8 4v-8l-7 3v8l-8 4v-8l-7 3v8l-8 4v-8l-7 3v8l-8 4v-8l-7 3v8l-8 4v-8l-7 3v8l-8 4v-8l-7 3v8l-8 4v-8l-7 3v8" stroke-width="1.2"/>
-   <path d="M316 284v-27q12 4 22-1v13q-12 6-22 1 M584 283v-27q-12 4-22-1v13q12 6 22 1" stroke-width="1"/>
-   <path d="M292 430Q267 439 278 460T247 486 M608 430Q633 439 622 460T653 486" stroke-width=".9"/>
-  </g>
-  <g fill="#f3ddb0" text-anchor="middle" font-family="Georgia,serif">
-   <text x="450" y="386" font-size="28">Карта</text>
-   <text x="450" y="415" font-size="27">волшебства</text>
-  </g>
+    <g id="cover-emblem" stroke-linejoin="round" stroke-linecap="round">
+   <g stroke="#694423" fill="none">
+    <path d="M259 458l24-19 18 2 17-17 33 8 26-11 38 14 35-10 38 10 36-12 30 9 22-5 24 17 20 2 23 19-24 13-38 3-32 14-50 5-48 12-45-11-48-2-34-14-35-5Z" fill="url(#cover-etch)" stroke-width="1.5"/>
+    <path d="M267 460l38-10 18 3 26-13 M282 470l39-10 29 6 33-11 M346 480l34-13 39 5 31-10 M450 499l18-21 35-5 28-14 M516 483l44-20 27-1 35-14 M569 479l31-13 28-6" stroke-width="1"/>
+    <path d="M278 452V374L345 344V422L305 453Z" fill="url(#cover-masonry)" stroke-width="1.7"/>
+    <path d="M278 374l33-52 57-23-23 45Z" fill="url(#roof-hatch)" stroke-width="1.7"/>
+    <path d="M311 322l57-23 40 22-63 23Z" fill="url(#cover-etch)" stroke-width="1.4"/>
+    <path d="M278 380l67-30 M282 389l59-26 M286 435l54-23" stroke-width="1.2"/>
+    <path d="M287 424v-26q0-7 6-13 6 1 6 8v26Z M305 416v-26q0-7 6-13 6 1 6 8v26Z M323 408v-26q0-7 6-13 6 1 6 8v26Z" fill="#795038" stroke-width="1"/>
+    <path d="M292 395v24 M310 387v24 M328 379v24 M286 408l13-6 M304 400l13-6 M322 392l13-6" stroke="#d9bc89" stroke-width=".8"/>
+    <path d="M350 375V316l52-24 48 22v66Z" fill="url(#cover-masonry)" stroke-width="1.5"/>
+    <path d="M345 316l32-49 57 23 18 24-50-22Z" fill="url(#roof-hatch)" stroke-width="1.7"/>
+    <path d="M351 323l51-23 46 20 M362 319v34 M375 313v32 M389 306v32" stroke-width="1"/>
+    <path d="M350 337q6-14 13-7v22 M366 329q6-14 13-7v22 M382 322q6-14 13-7v22 M399 317q6-11 13-2v22" stroke-width="1.1"/>
+    <path d="M346 352l54-23 46 20 M347 356l54-23 45 20 M353 357v15 M369 350v17 M385 344v17 M401 339v16" stroke-width=".9"/>
+    <path d="M478 365l45-37 67 19 25 36-67 38-70-33Z" fill="url(#roof-hatch)" stroke-width="1.6"/>
+    <path d="M484 379l63 28 63-31v51l-63 34-63-31Z" fill="url(#cover-masonry)" stroke-width="1.7"/>
+    <path d="M547 408v53 M550 416l57-29 M551 449l56-29" stroke-width="1.2"/>
+    <path d="M555 444v-18q0-7 6-12 6 0 6 7v17Z M574 435v-18q0-7 6-12 6 0 6 7v17Z M593 425v-18q0-7 6-12 6 0 6 7v17Z" fill="#795038" stroke-width="1"/>
+    <path d="M553 451q4-18 10-19q6-1 6 10 M571 443q4-18 10-19q6-1 6 10 M590 433q4-18 10-19q6-1 6 10" stroke-width=".85"/>
+    <path d="M619 406l22-12 18 7-22 14Z M619 406v25l18 11 22-16v-25 M637 415v27 M623 431q0-15 6-16q5 1 5 21 M640 435q2-17 8-20q6-2 8 9" fill="url(#cover-masonry)" stroke-width="1.2"/>
+    <path d="M416 346V268l26-16 29 15v81Z" fill="url(#cover-masonry)" stroke-width="1.6"/>
+    <path d="M411 267Q430 239 437 213L441 195Q446 229 476 267L442 252Z" fill="url(#roof-hatch)" stroke-width="1.8"/>
+    <path d="M441 195q-3-4 0-8q3 4 0 8Z" fill="#795038" stroke-width=".9"/>
+    <path d="M419 271l23-12 27 13 M420 277l22-12 26 13 M421 259q13-24 20-55 M462 259q-14-24-21-55" stroke-width="1.2"/>
+    <use href="#gothic-window" transform="translate(423 280) scale(.8 1.15)"/>
+    <use href="#gothic-window" transform="translate(440 272) scale(.9 1.3)"/>
+    <use href="#gothic-window" transform="translate(454 280) scale(.75 1.1)"/>
+    <use href="#cover-spire" transform="translate(350 378) scale(.88 1.12)"/>
+    <use href="#cover-spire" transform="translate(396 346) scale(.72 .95)"/>
+    <use href="#cover-spire" transform="translate(488 353) scale(.86 1.25)"/>
+    <use href="#cover-spire" transform="translate(540 389) scale(1.05 1.22)"/>
+    <use href="#cover-spire" transform="translate(600 423) scale(.8 .95)"/>
+    <use href="#cover-spire" transform="translate(290 435) scale(.72 .85)"/>
+    <path d="M549 363l34-21 45 14-34 25Z" fill="url(#roof-hatch)" stroke-width="1.5"/>
+    <path d="M550 364l44 16 34-23v24l-34 24-44-17Z" fill="url(#cover-masonry)" stroke-width="1.4"/>
+    <path d="M594 380v25 M557 385v-12q4-6 8 3v12 M570 390v-12q4-6 8 3v12 M602 391v-13q4-8 8-7v14 M616 382v-13q4-7 8-8v13" stroke-width="1.1"/>
+    <path d="M307 441l21-10 15 7-20 11Z M314 449v-8l9 5v8 M329 455v-9l8-5v10" fill="url(#cover-masonry)" stroke-width="1"/>
+    <path d="M281 458l19 2 17 10 M297 469l18-1 25 13 M324 479l21 3 12 9 M377 491l18-2 23 11 M485 500l22-8 18 2 M541 488l20-11 20-1 M596 462l15-12 21-4" stroke-width=".85"/>
+    <path d="M296 437l66 29 84 25 86-27 64-34v20l-64 37-86 24-84-27-66-31Z" fill="url(#cover-masonry)" stroke-width="1.7"/>
+    <path d="M301 440l61 29 84 26 86-27 60-33 M303 447l61 29 82 26 85-28 60-33" stroke-width="1.1"/>
+    <path d="M359 466v-11l7 3v11 M380 473v-11l7 3v11 M510 471v-11l7-3v11 M531 465v-11l7-3v11" stroke-width="1.2"/>
+    <path d="M293 354v-23q10 3 20-2v12q-10 6-20 2 M541 276v-18q12 4 22-2v12q-10 6-22 2" stroke-width="1"/>
+    <path d="M263 440q-13-14-24-8 M628 439q14-18 25-11 M273 446l-16-3 M619 445l18-5" stroke-width=".8"/>
+    <path d="M368 365Q402 342 449 326Q496 342 532 365L518 417Q487 436 449 450Q411 436 382 417Z" fill="#733d2b" stroke-width="2"/>
+    <path d="M376 367Q408 347 449 334Q490 347 524 367L511 413Q482 430 449 442Q416 430 389 413Z" stroke="#d6b17a" stroke-width="1"/>
+   </g>
+   <g fill="#f3ddb0" text-anchor="middle" font-family="Georgia,serif">
+    <text font-size="28"><textPath href="#cover-title-line" startOffset="50%">Карта</textPath></text>
+    <text font-size="27"><textPath href="#cover-title-line-two" startOffset="50%">волшебства</textPath></text>
+   </g>
   </g>
   <text x="450" y="538" text-anchor="middle" fill="#68431f" font-family="Georgia,serif" font-style="italic" font-size="19" letter-spacing="2">Посвящается Кате</text>
  </symbol>
- <symbol id="cover-map-mobile" viewBox="0 0 440 760" preserveAspectRatio="xMidYMid slice">
+ <symbol id="cover-map-mobile" viewBox="0 0 440 760" preserveAspectRatio="xMidYMid meet">
   <rect width="440" height="760" fill="#d9bc89"/>
   <rect width="440" height="760" fill="url(#cover-grain)"/>
   <g stroke="#694423" fill="none" stroke-width="1" opacity=".65">
@@ -398,8 +442,14 @@ button.secondary:hover{background:#d9b67d88}
 </defs>
 </svg>
 <div class="folded-map">
- <div class="cover-leaf left"><svg class="cover-print" aria-hidden="true"><use class="desktop-cover" href="#cover-map" width="100%" height="100%"/><use class="mobile-cover" href="#cover-map-mobile" width="100%" height="100%"/></svg></div>
- <div class="cover-leaf right"><svg class="cover-print" aria-hidden="true"><use class="desktop-cover" href="#cover-map" width="100%" height="100%"/><use class="mobile-cover" href="#cover-map-mobile" width="100%" height="100%"/></svg></div>
+ <div class="cover-leaf left">
+  <svg class="cover-print desktop-print" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cover-map" width="900" height="700"/></svg>
+  <svg class="cover-print mobile-print" viewBox="0 0 440 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#cover-map-mobile" width="440" height="760"/></svg>
+ </div>
+ <div class="cover-leaf right">
+  <svg class="cover-print desktop-print" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cover-map" width="900" height="700"/></svg>
+  <svg class="cover-print mobile-print" viewBox="0 0 440 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#cover-map-mobile" width="440" height="760"/></svg>
+ </div>
  <div class="cover-action"><button id="open-folded-map">Открыть карту ✦</button></div>
 </div>
 </main>
@@ -565,6 +615,7 @@ document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('
 </script>
 </body>
 </html>
+
 
 
 
