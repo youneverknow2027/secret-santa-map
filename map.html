@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта Тайного Санты — для Кати</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#21170f;color:#392516;font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center;padding:clamp(12px,4vw,48px)}
+.map{position:relative;isolation:isolate;width:min(940px,100%);min-height:650px;overflow:hidden;background:radial-gradient(ellipse at 48% 35%,#f8e6b9 0%,#e8c98c 55%,#bf9257 100%);border:1px solid #9a6e38;box-shadow:0 12px 55px #0009,inset 0 0 55px #81532577;padding:clamp(32px,7vw,80px) clamp(24px,8vw,95px);text-align:center}
+.map:before{content:"";position:absolute;inset:13px;border:2px solid #70451f88;outline:1px solid #70451f66;outline-offset:5px;pointer-events:none}
+.map:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.engraving{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.39;pointer-events:none;color:#714621}
+.corner{position:absolute;width:60px;height:60px;color:#70451f;opacity:.75}.tl{top:18px;left:18px}.tr{top:18px;right:18px;transform:scaleX(-1)}.bl{bottom:18px;left:18px;transform:scaleY(-1)}.br{bottom:18px;right:18px;transform:scale(-1)}
+.kicker{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:bold;color:#68431f}.crest{font-size:30px;margin:12px 0;color:#75451f}h1{font-weight:normal;font-size:clamp(2.4rem,7vw,5rem);line-height:1.04;margin:12px 0;color:#492b19;text-shadow:0 1px #fff3d3} .subtitle{font-style:italic;font-size:clamp(1rem,2.4vw,1.35rem);margin:14px 0 24px}.rule{display:flex;align-items:center;gap:12px;max-width:350px;margin:20px auto;color:#75451f}.rule:before,.rule:after{content:"";height:1px;background:currentColor;flex:1}
+.panel{max-width:650px;margin:auto}.panel p{font-size:clamp(1.05rem,2.3vw,1.3rem);line-height:1.65;margin:15px 0}.panel h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:normal;margin:12px 0}.panel[hidden]{display:none}
+button{font:inherit;cursor:pointer;color:#f8e6bc;background:#58351f;border:1px solid #3c2314;border-radius:3px;padding:13px 23px;margin:15px 5px 5px;box-shadow:0 2px 0 #382113;transition:background .2s,transform .2s}button:hover{background:#75482b;transform:translateY(-1px)}button:focus-visible{outline:3px solid #714521;outline-offset:4px}.secondary{background:transparent;color:#4e301d;border-color:#805735;box-shadow:none}.secondary:hover{background:#bd94534d}
+.steps{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;margin-top:24px;color:#68431f}.footprints{height:50px;width:210px;margin:18px auto 0;opacity:.65;color:#68431f}.footprints g{animation:walk 3s ease-in-out infinite alternate}@keyframes walk{to{transform:translateX(15px)}}.seal{font-size:2.4rem}.reveal{animation:appear .65s ease both}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:500px){.map{min-height:570px;padding:38px 24px}.corner{width:37px;height:37px}.tl,.bl{left:16px}.tr,.br{right:16px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.map-tracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;color:#70451f;opacity:.38}
+.candles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.candle{position:absolute;left:var(--left);top:var(--top);width:var(--width);height:calc(var(--width) * 3.2);border-radius:45% 45% 18% 18% / 5% 5% 5% 5%;background:linear-gradient(90deg,#b98646,#f7dda1 28%,#fff0c0 55%,#c89751);box-shadow:0 3px 5px #69432155;opacity:.9;animation:float-candle var(--speed) ease-in-out var(--delay) infinite alternate}
+.candle:before{content:"";position:absolute;left:44%;top:-5px;width:2px;height:7px;background:#50331c}
+.candle:after{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);width:55%;height:30%;border-radius:55% 45% 55% 45% / 75% 75% 30% 30%;background:radial-gradient(ellipse at 50% 80%,#fffbe0 0%,#ffe48a 40%,#e8902d 80%);box-shadow:0 0 12px 4px #ffc65688,0 0 28px 8px #f6a73244;transform-origin:50% 100%;animation:flicker 1.4s ease-in-out var(--delay) infinite alternate}
+.holly{position:absolute;width:250%;height:auto;left:50%;bottom:-22%;transform:translateX(-50%);overflow:visible}
+@keyframes float-candle{from{transform:translateY(-5px) rotate(-2deg)}to{transform:translateY(7px) rotate(2deg)}}
+@keyframes flicker{0%,100%{transform:translateX(-50%) scale(1);opacity:1}35%{transform:translateX(-55%) scale(.92,1.08);opacity:.85}70%{transform:translateX(-45%) scale(1.05,.94)}}
+@media(max-width:600px){.candles .candle:nth-child(n+5){display:none}.candles{opacity:.7}}
+.footfall{opacity:0;animation:footfall var(--cycle) linear var(--delay) infinite}
+.map:not(.map-open) .footfall{animation:none;opacity:0}
+@keyframes footfall{0%{opacity:0}1.5%,5%{opacity:.9}8%,100%{opacity:0}}
+.winter,.magic-dust{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.snowflake{position:absolute;top:-20px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fffaf0;box-shadow:0 0 7px #fff9;opacity:var(--alpha);animation: snowfall var(--duration) linear var(--delay) infinite}
+.snowflake.ornate{background:none;box-shadow:none;border-radius:0;color:#e8f4ff;filter:drop-shadow(0 0 3px #718da9);opacity:.85}
+.ornate svg{width:100%;height:100%;animation:snow-turn 12s ease-in-out infinite alternate}
+@keyframes snow-turn{from{transform:rotate(-25deg)}to{transform:rotate(35deg)}}
+.stage-art{position:absolute;width:clamp(74px,14%,132px);height:auto;left:2%;top:34%;color:#68431f;opacity:.75;pointer-events:none}
+.map{padding-inline:clamp(24px,16%,150px)}
+.map[data-stage="clue1"] .stage-art,.map[data-stage="end"] .stage-art{left:auto;right:2%;top:37%}
+@media(max-width:700px){.map{padding-inline:24px}.stage-art,.map[data-stage="clue1"] .stage-art,.map[data-stage="end"] .stage-art{position:static;display:block;width:76px;margin:0 auto 8px;opacity:.8}}
+@keyframes snowfall{from{transform:translate(0,-20px)}to{transform:translate(var(--drift),calc(100vh + 40px))}}
+.crest{animation: candlelight 3s ease-in-out infinite alternate}
+@keyframes candlelight{from{text-shadow:0 0 3px #fff1bb}to{text-shadow:0 0 12px #fff5c8,0 0 24px #dca549}}
+.magic-spark{position:absolute;left:var(--x);top:var(--y);color:#fff3bd;font-size:var(--size);text-shadow:0 0 8px #f4c450;animation: scatter .85s ease-out forwards}
+@keyframes scatter{from{opacity:1;transform:translate(-50%,-50%) scale(.5)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(90deg)}}
+.reveal{animation: magical-appear .8s ease both}
+@keyframes magical-appear{0%{opacity:0;transform:translateY(8px);filter:blur(3px)}65%{opacity:1;filter:drop-shadow(0 0 9px #fff1b7)}100%{opacity:1;transform:translateY(0);filter:none}}
+@media(prefers-reduced-motion:reduce){.winter,.magic-dust,.map-tracks{display:none}}
+.folded-map{position:absolute;inset:0;z-index:4;perspective:1500px;display:grid;place-items:center;overflow:hidden}
+.folded-map[hidden]{display:none}
+.cover-leaf{position:absolute;top:0;width:50%;height:100%;overflow:hidden;background:#d6b682;backface-visibility:hidden;transition:transform 1.3s cubic-bezier(.45,.02,.22,1),opacity .9s .35s;box-shadow:inset 0 0 35px #76502388}
+.cover-leaf.left{left:0;transform-origin:left center;border-right:1px solid #6f4928}
+.cover-leaf.right{right:0;transform-origin:right center;border-left:1px solid #6f4928}
+.cover-print{position:absolute;top:0;width:200%;height:100%;color:#674322}
+.cover-print.mobile-print{display:none}
+@media(max-width:600px){
+ .cover-print.desktop-print{display:none}
+ .cover-print.mobile-print{display:block}
+ .cover-action{bottom:max(5%,12px)}
+ .cover-action button{font-size:1.05rem;padding:15px 25px;margin:0 0 8px}
+}
+.cover-leaf.left .cover-print{left:0}.cover-leaf.right .cover-print{right:0}
+.cover-leaf.left:after,.cover-leaf.right:after{content:"";position:absolute;top:0;bottom:0;width:16px;pointer-events:none}
+.cover-leaf.left:after{right:0;background:linear-gradient(90deg,transparent,#67432266)}
+.cover-leaf.right:after{left:0;background:linear-gradient(90deg,#67432255,transparent)}
+.cover-action{position:absolute;bottom:7%;left:0;right:0;text-align:center;transition:opacity .3s}
+.folded-map.opening .cover-leaf.left{transform:rotateY(-100deg);opacity:0}
+.folded-map.opening .cover-leaf.right{transform:rotateY(100deg);opacity:0}
+.folded-map.opening .cover-action{opacity:0;pointer-events:none}
+.cover-leaf:before{content:"";position:absolute;inset:10px;border:1px solid #79502c88;pointer-events:none;z-index:1}
+@media(prefers-reduced-motion:reduce){.cover-leaf{transition:none!important}}
+.riddle-form{display:grid;justify-items:center;gap:10px;margin:20px auto 0;max-width:380px}
+.riddle-form input{width:100%;font:inherit;color:#392516;background:#f7e3b9;border:1px solid #805735;border-radius:7px 2px 7px 2px;padding:12px 15px}
+.riddle-form input:focus-visible{outline:2px solid #69431f;outline-offset:3px}
+.riddle-form button{margin:2px 0}
+.riddle-feedback{min-height:1.5em;color:#70411f;font-style:italic}
+.map{border-radius:9px 5px 12px 7px}
+.folded-map{perspective:1800px;border-radius:inherit}
+.cover-leaf{transition:transform 1.65s cubic-bezier(.36,.02,.18,1),opacity .65s ease-in 1s;box-shadow:inset 0 0 42px #76502388}
+.cover-leaf.left{clip-path:polygon(0 1%,3% 0,48% .4%,100% 0,100% 100%,45% 99.7%,2% 100%,0 98%)}
+.cover-leaf.right{clip-path:polygon(0 0,54% .4%,98% 0,100% 1.5%,100% 98%,98% 100%,55% 99.6%,0 100%)}
+.cover-leaf:before{border-radius:8px 3px 11px 5px}
+.cover-leaf.left:after,.cover-leaf.right:after{width:24px}
+.folded-map.opening .cover-leaf.left{transform:rotateY(-108deg);opacity:0}
+.folded-map.opening .cover-leaf.right{transform:rotateY(108deg);opacity:0;transition-delay:.08s,1.08s}
+@media(prefers-reduced-motion:reduce){.cover-leaf{transition:none!important}}
+button{position:relative;isolation:isolate;overflow:hidden;padding:15px 26px;border:1px solid #68421f;border-radius:12px 3px 12px 3px;background:linear-gradient(155deg,#795338,#4b2b1c 58%,#654027);color:#fff0c8;box-shadow:0 3px 0 #382113,0 5px 10px #68431f44,inset 0 1px 3px #f4d29366;letter-spacing:.025em}
+button:before{content:"";position:absolute;inset:4px;border:1px solid #e0b56d99;border-radius:8px 1px 8px 1px;pointer-events:none}
+button:after{content:"";position:absolute;inset:-50% -70%;background:linear-gradient(110deg,transparent 42%,#ffe8a944 49%,transparent 56%);transform:translateX(-65%);pointer-events:none;transition:transform .65s ease}
+button:hover{background:linear-gradient(155deg,#8b6040,#603821 58%,#75492c);transform:translateY(-2px);box-shadow:0 4px 0 #382113,0 7px 14px #68431f55}
+button:hover:after,button:focus-visible:after{transform:translateX(65%)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #382113}
+button:focus-visible{outline:2px solid #69431f;outline-offset:4px}
+button.secondary{padding:13px 22px;color:#4e301d;background:#e6c99766;border-color:#805735;box-shadow:inset 0 1px 3px #fff3cf88}
+button.secondary:before{border-color:#80573566}
+button.secondary:hover{background:#d9b67d88}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <g id="snow-arm" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 24V3 M24 8L20 12 24 16 28 12Z M24 17L18 13 M24 17L30 13 M24 5L21 8 M24 5L27 8"/></g>
+ <g id="snow-crystal"><use href="#snow-arm"/><use href="#snow-arm" transform="rotate(60 24 24)"/><use href="#snow-arm" transform="rotate(120 24 24)"/><use href="#snow-arm" transform="rotate(180 24 24)"/><use href="#snow-arm" transform="rotate(240 24 24)"/><use href="#snow-arm" transform="rotate(300 24 24)"/><circle cx="24" cy="24" r="3" fill="none" stroke="currentColor"/></g>
+</defs>
+</svg>
+<div class="winter" aria-hidden="true"></div>
+<div class="magic-dust" aria-hidden="true"></div>
+<main class="map" data-stage="intro">
+<svg class="stage-art" viewBox="0 0 180 220" aria-hidden="true"><use id="stage-illustration" href="#art-tower"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <g id="art-tower" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round">
+  <use href="#gothic-tower" transform="translate(90 187) scale(1.15)"/>
+  <use href="#gothic-tower" transform="translate(40 192) scale(.66)"/>
+  <use href="#gothic-tower" transform="translate(139 192) scale(.72)"/>
+  <path d="M12 202Q88 194 168 202 M23 207Q91 201 156 207"/>
+ </g>
+ <g id="art-owl" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M20 183Q81 165 158 177 M29 188Q88 173 151 182 M39 181L21 158 M136 176L158 151 M145 170L145 155 M30 167L18 163"/>
+  <path d="M51 78L48 39 69 55Q90 46 112 55L133 39 128 79Q143 124 120 156L106 174H73L58 154Q38 120 51 78Z" fill="url(#ink-hatch)"/>
+  <path d="M54 76Q69 51 90 76Q111 51 126 76Q128 103 103 107L90 99 77 107Q51 101 54 76Z" fill="#dfc18d"/>
+  <circle cx="72" cy="82" r="13"/><circle cx="108" cy="82" r="13"/><circle cx="72" cy="82" r="5" fill="currentColor"/><circle cx="108" cy="82" r="5" fill="currentColor"/>
+  <path d="M84 94L90 107 96 94 M51 98Q69 116 64 148 M129 98Q111 116 116 148 M72 120l7 6 7-6 M94 120l7 6 7-6 M78 138l7 6 7-6 M85 155l6 5 6-5 M73 171l-4 9 10-5 M107 171l4 9-10-5"/>
+ </g>
+ <g id="art-wand" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(32 90 110)">
+   <path d="M83 183Q79 175 84 164L87 97 90 28 93 97 96 164Q101 175 97 183Z" fill="url(#ink-hatch)"/>
+   <path d="M90 34V104 M86 111Q91 118 94 124 M85 123Q91 130 95 136 M85 135Q92 142 95 148 M84 148Q91 155 96 161 M83 161Q90 168 98 174"/>
+   <path d="M82 103Q90 98 98 103L97 110Q90 106 83 110Z M80 177Q90 171 100 177L99 185 90 192 81 185Z" fill="url(#roof-hatch)"/>
+   <path d="M85 183L90 187 95 183 90 179Z M86 95L90 88 94 95 90 101Z"/>
+  </g>
+  <path d="M124 24l3 9 10 3-10 3-3 10-3-10-10-3 10-3Z M145 43l2 5 6 2-6 2-2 6-2-6-6-2 6-2Z M103 17l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  <path d="M117 53Q105 52 102 42 M135 28Q145 21 148 12 M32 192Q51 198 64 190" stroke-width=".85"/>
+ </g>
+ <g id="art-cauldron" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M35 88Q38 97 45 100Q39 151 75 164Q90 173 107 164Q141 151 135 100Q142 97 145 88Z" fill="url(#ink-hatch)"/>
+  <ellipse cx="90" cy="88" rx="55" ry="12" fill="#dfc18d"/><ellipse cx="90" cy="87" rx="46" ry="6" fill="url(#roof-hatch)"/>
+  <path d="M35 104Q18 99 20 113Q22 124 43 121 M145 104Q162 99 160 113Q158 124 137 121 M61 157l-7 19 13-1 9-13 M119 157l7 19-13-1-9-13"/>
+  <path d="M50 116Q52 141 69 149 M58 114Q60 133 72 141 M75 156Q93 161 107 152 M62 74Q46 57 67 46T70 20 M87 73Q76 56 93 43T95 15 M113 73Q104 58 121 51"/>
+  <path d="M36 185Q90 179 144 185 M49 190H133" stroke-width=".9"/>
+ </g>
+ <g id="art-cat" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M56 74L51 39 71 53Q90 47 108 54L129 39 124 75Q133 98 118 110Q138 134 125 164L110 177H65Q45 173 49 150L59 112Q44 98 56 74Z" fill="url(#ink-hatch)"/>
+  <path d="M55 75Q88 60 124 75Q128 99 104 108Q88 115 70 106Q52 97 55 75Z" fill="#dfc18d"/>
+  <path d="M64 82q9-7 17 0q-8 7-17 0 M98 82q9-7 17 0q-8 7-17 0 M73 79v6 M106 79v6 M85 92l5 4 5-4Z M90 96q-3 8-11 5 M90 96q3 8 11 5"/>
+  <path d="M76 95L47 91 M75 99L46 101 M104 95l29-4 M105 99l29 2 M67 112Q73 136 67 171 M106 112Q101 140 107 171 M59 177q6-8 15 0 M99 177q7-8 16 0 M121 147Q151 132 151 155Q150 176 126 177" stroke-width="1.2"/>
+ </g>
+ <g id="art-stag" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M37 134Q53 122 73 125L104 121 117 96 114 77 125 64 137 70 146 83 136 89 128 88 124 105 120 132 108 146 101 176 94 181 94 170 99 143 78 146 67 162 56 181 48 183 49 174 59 145 47 140 39 150 28 152Z"/>
+  <path d="M118 74L104 57 94 34 85 25 M104 57L102 34 96 19 M100 47L86 42 79 31 M120 69L120 46 128 28 127 14 M121 48L138 37 144 21 M128 31L139 24 M114 82L105 74 99 75 110 86 M133 78h3"/>
+  <path d="M48 132Q70 137 91 129 M63 140l15-6 M108 136l-6 10 M31 155q38 36 83 28" stroke-width="1"/>
+ </g>
+ <g id="art-hourglass" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="90" cy="33" rx="34" ry="10"/><ellipse cx="90" cy="184" rx="34" ry="10"/>
+  <path d="M62 36Q58 67 85 103Q58 142 62 181 M118 36Q122 67 95 103Q122 142 118 181 M66 52Q76 74 90 91Q104 74 114 52 M66 169Q78 150 90 138Q102 150 114 169Z" fill="url(#ink-hatch)"/>
+  <path d="M90 105v28 M52 38v143 M128 38v143 M47 38Q90 50 133 38 M47 180Q90 192 133 180 M52 28Q90 12 128 28 M52 190Q90 206 128 190" stroke-width="1.4"/>
+ </g>
+ <g id="art-door" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M28 190V86Q28 39 90 17Q152 39 152 86V190Z M36 190V88Q36 48 90 28Q144 48 144 88V190Z" fill="url(#stonework)"/>
+  <path d="M48 190V89Q48 56 90 39Q132 56 132 89V190Z" fill="url(#ink-hatch)"/>
+  <path d="M60 187V89Q60 63 90 49Q120 63 120 89V187 M76 187V67 M91 187V50 M105 187V67 M53 193H127 M23 199H157"/>
+  <circle cx="111" cy="125" r="4"/><path d="M80 91l10-17 10 17-10 16Z"/>
+ </g>
+</defs>
+</svg>
+<div class="candles" aria-hidden="true">
+<span class="candle" style="--left:4%;--top:22%;--width:13px;--speed:4s;--delay:-1s"></span>
+<span class="candle" style="--left:8%;--top:57%;--width:17px;--speed:5s;--delay:-3s"></span>
+<span class="candle" style="--left:94%;--top:24%;--width:15px;--speed:4.7s;--delay:-2s"></span>
+<span class="candle" style="--left:89%;--top:65%;--width:12px;--speed:5.5s;--delay:-4s"></span>
+<span class="candle" style="--left:16%;--top:8%;--width:10px;--speed:4.5s;--delay:-2s"></span>
+<span class="candle" style="--left:82%;--top:9%;--width:11px;--speed:5s;--delay:-1s"></span>
+</div>
+<svg class="engraving" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <pattern id="ink-hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L4 6 M2 -2L7 3" stroke="currentColor" stroke-width=".65" fill="none"/></pattern>
+ <pattern id="roof-hatch" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H6 M0 3H6 M2 0L0 5 M5 0L3 5" stroke="currentColor" stroke-width=".65" fill="none"/></pattern>
+ <pattern id="stonework" width="18" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H18 M0 5H18 M5 0V5 M13 5V10" stroke="currentColor" stroke-width=".6" fill="none"/></pattern>
+ <g id="gothic-window" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M0 20V8Q0 3 6 0Q12 3 12 8V20Z M3 20V8Q3 5 6 3Q9 5 9 8V20 M6 4V20 M2 11H10"/></g>
+ <g id="gothic-tower" stroke="currentColor" stroke-linejoin="round">
+  <path d="M-22 0V-76L0 -86 22 -76V0Z" fill="url(#stonework)" stroke-width="1.8"/>
+  <path d="M-26 -76L0 -137 26 -76 0 -84Z" fill="url(#roof-hatch)" stroke-width="1.8"/>
+  <path d="M0 -137q-3-4 0-8q3 4 0 8Z" fill="currentColor" stroke-width=".8"/>
+  <path d="M0 -133V-84 M-21 -72L0 -80 21 -72 M0 -80V0 M-25 -5L0 2 25 -5" fill="none" stroke-width="1.2"/>
+  <path d="M-22 -76L0 -84V0L-22 -6Z" fill="url(#ink-hatch)" stroke-width=".8"/>
+  <use href="#gothic-window" transform="translate(-16 -63) scale(.8)"/>
+  <use href="#gothic-window" transform="translate(5 -65) scale(.95)"/>
+  <use href="#gothic-window" transform="translate(5 -33) scale(.95)"/>
+  <path d="M-22 -38L0 -45 22 -38 M-22 -34L0 -41 22 -34 M-29 1L0 9 29 1" fill="none" stroke-width="1.2"/>
+ </g>
+ <g id="map-stairs" stroke="currentColor" fill="none" stroke-width="1"><path d="M0 0H34V42H0Z M4 0V42 M30 0V42 M4 6H30 M4 12H30 M4 18H30 M4 24H30 M4 30H30 M4 36H30"/></g>
+</defs>
+<g fill="none" stroke="currentColor" stroke-linejoin="round">
+ <g stroke-width="1.5">
+  <path d="M0 185H108V242H155V317H111V394H0 M0 194H99V251H146V308H102V385H0 M900 148H806V216H761V296H808V376H900 M900 157H815V225H770V287H817V367H900"/>
+  <path d="M0 510H87V476H174V528H230V611H298V700 M0 519H96V485H165V537H221V620H289V700 M900 490H812V455H741V515H678V604H605V700 M900 499H803V464H750V524H687V613H614V700"/>
+ </g>
+ <g stroke-width=".8">
+  <path d="M0 202H91V259H137V300H94V377H0 M900 165H823V233H779V279H825V359H900 M0 527H104V493H157V545H213V628H281V700 M900 507H795V472H758V532H695V621H622V700"/>
+  <path d="M18 224Q64 215 79 267T60 347Q37 370 8 354 M882 186Q840 185 841 240T854 318Q871 337 900 328" stroke-dasharray="2 4"/>
+  <path d="M0 430Q48 403 87 430T154 461Q181 463 208 444 M0 437Q48 410 87 437T154 468Q181 470 208 451 M900 414Q854 390 817 413T751 444Q719 446 700 430 M900 421Q854 397 817 420T751 451Q719 453 700 437"/>
+  <path d="M22 464Q68 440 101 463T174 489 M878 450Q832 427 799 449T730 476" stroke-dasharray="3 4"/>
+ </g>
+</g>
+<g fill="url(#ink-hatch)" stroke="currentColor" stroke-width="1">
+ <path d="M0 185H108V194H0Z M99 194H108V242H99Z M146 251H155V317H146Z M102 385H111V394H0V385Z M806 148H900V157H815V216H806Z M761 216H770V296H761Z M808 367H900V376H808Z"/>
+ <path d="M0 510H87V519H0Z M87 476H174V485H96Z M221 611H298V620H230Z M812 455H900V464H812Z M678 604H687V613H614V604Z"/>
+</g>
+<use href="#map-stairs" transform="translate(102 326) rotate(12) scale(.65)"/>
+<use href="#map-stairs" transform="translate(772 309) rotate(-12) scale(.65)"/>
+<g fill="none" stroke="currentColor" stroke-width=".8">
+ <path d="M12 600Q52 565 93 594T153 641 M12 606Q52 571 93 600T153 647 M748 645Q790 588 830 610T900 570 M748 651Q790 594 830 616T900 576"/>
+ <path d="M260 680Q315 652 355 671T430 679 M470 679Q517 655 554 673T625 680" stroke-dasharray="3 4"/>
+</g>
+</svg>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><g id="orn" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 57V2H57 M7 48V7H48 M9 30C36 30 30 9 30 9 M12 24C25 24 24 12 24 12 M8 40Q30 42 39 15Q42 8 52 9 M15 8Q8 25 15 34 M32 12Q38 22 47 17"/></g></defs></svg>
+<svg class="corner tl" viewBox="0 0 60 60"><use href="#orn"/></svg><svg class="corner tr" viewBox="0 0 60 60"><use href="#orn"/></svg><svg class="corner bl" viewBox="0 0 60 60"><use href="#orn"/></svg><svg class="corner br" viewBox="0 0 60 60"><use href="#orn"/></svg>
+<div class="kicker">Тайный Санта · Карта тайн</div>
+<div class="crest" aria-hidden="true">❦</div>
+<h1>Карта волшебства</h1>
+<div class="subtitle">Посвящается Кате</div>
+<div class="rule" aria-hidden="true">✦</div>
+<section class="panel reveal" id="intro">
+<p>Катя, пусть предвкушение праздника и волшебства начнётся для тебя с этих строк.</p>
+<p>Твой Тайный Санта припрятал подарок в одной из самых редко посещаемых комнаток мира «СМ». Чтобы найти его, тебе понадобятся внимательность, немного магии и чутьё настоящей гриффиндорки.</p>
+<button data-go="clue1">Открыть первую подсказку ✦</button>
+</section>
+<section class="panel" id="clue1" hidden>
+<div class="steps">Первая отметка на карте</div>
+<h2>Подсказка № 1</h2>
+<p>В этой укромной комнатке трудятся эльфы СМ. Они редко появляются в общем пространстве, зато день и ночь, не покладая рук, решают самые разные задачки для простых смертных.</p>
+<p>Прислушайся… Возможно, за потайной дверью уже шуршит праздничная обёртка. ✨</p>
+<button data-go="riddle2">Найти вторую подсказку ✦</button>
+</section>
+<section class="panel" id="riddle2" hidden>
+<div class="steps">Испытание перед второй подсказкой</div>
+<h2>Загадка каменной армии</h2>
+<p>Долгие годы мои воины стояли вдоль стен. Они не спали, не ели и не задавали вопросов.</p>
+<p>Но в час опасности я приказала им защищать замок. Кто я?</p>
+<form class="riddle-form" data-riddle="mcgonagall" data-target="clue2">
+ <label for="answer-mcgonagall">Твой ответ, Катя</label>
+ <input id="answer-mcgonagall" name="answer" type="text" autocomplete="off" required placeholder="Введи ответ">
+ <button type="submit">Проверить ответ ✦</button>
+ <div class="riddle-feedback" aria-live="polite"></div>
+</form>
+</section>
+<section class="panel" id="clue2" hidden>
+<div class="steps">Вторая отметка на карте</div>
+<h2>Подсказка № 2</h2>
+<p>Для кого-то эта комнатка — всего лишь обычный чулан. А для тебя, Катя, она станет Выручай-комнатой, как в Хогвартсе.</p>
+<p>Стоит лишь хорошенько пожелать — и она покажет тебе то, что ты загадала. ✨</p>
+<button data-go="end">Произнести заклинание ✦</button>
+</section>
+<section class="panel" id="end" hidden>
+<div class="seal" aria-hidden="true">✦</div>
+<h2>Карта открыта!</h2>
+<p>«Требую, чтобы появилась комната, в которой спрятан мой подарок!»</p>
+<p>Теперь за тобой следуют только добрые следы волшебства. Пусть поиски приведут тебя к праздничному сюрпризу!</p>
+<button data-go="riddle">Открыть подсказку № 3 ✦</button>
+</section>
+<section class="panel" id="riddle" hidden>
+<div class="steps">Испытание перед потайной дверью</div>
+<h2>Загадка времени</h2>
+<p>Я ношу часы, хотя сам не умею опаздывать. Со мной можно оказаться на двух уроках почти одновременно.</p>
+<p>Один поворот возвращает час, но изменить прошлое сложнее, чем кажется. Что я?</p>
+<form class="riddle-form" id="riddle-form" data-riddle="time" data-target="clue3">
+ <label for="riddle-answer">Твой ответ, Катя</label>
+ <input id="riddle-answer" name="answer" type="text" autocomplete="off" required placeholder="Введи ответ">
+ <button type="submit">Проверить ответ ✦</button>
+ <div class="riddle-feedback" id="riddle-feedback" aria-live="polite"></div>
+</form>
+</section>
+<section class="panel" id="clue3" hidden>
+<div class="steps">Третья отметка на карте</div>
+<h2>Подсказка № 3</h2>
+<p>Ищи Выручай-комнату за открытыми залами, где собрались мастера разработки. Там вместо сов и перьев шуршат клавиши, а на светящихся свитках рождаются заклинания кода.</p>
+<p>Миновав их ряды, ты попадёшь в пространство эльфов. Там, среди их владений, притаилась неприметная комнатка. Быть может, она откроется лишь тому, кто знает, что ищет. ✨</p>
+<button class="secondary" data-go="intro">Вернуться в начало</button>
+</section>
+<svg class="map-tracks" viewBox="0 0 900 700" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<g id="sole">
+ <path d="M-15 -3C-17 -1 -17 3 -14 5C-11 7 -8 5 -6 3C-4 1 -2 1 0 4C3 8 7 9 9 5C12 1 10 -5 6 -7C2 -10 -3 -8 -7 -6C-10 -5 -13 -6 -15 -3Z"/>
+ <ellipse cx="12" cy="-6" rx="3.6" ry="3.1" transform="rotate(-20 12 -6)"/>
+ <ellipse cx="14" cy="-1" rx="2.8" ry="2.2" transform="rotate(-12 14 -1)"/>
+ <ellipse cx="13" cy="3.2" rx="2.4" ry="1.9" transform="rotate(5 13 3.2)"/>
+ <ellipse cx="11" cy="6.8" rx="1.9" ry="1.6" transform="rotate(15 11 6.8)"/>
+ <ellipse cx="8.3" cy="9" rx="1.6" ry="1.3" transform="rotate(20 8.3 9)"/>
+</g>
+<path id="walking-route" d="M135 575 Q85 550 85 475 V175 Q85 65 190 65 H675 Q815 65 815 175 V465 Q815 630 665 630 H260 Q180 630 135 575"/>
+</defs>
+<g id="moving-steps"></g>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <pattern id="cover-grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 1h1 M5 4h.7 M2 6h.6" stroke="#805733" stroke-width=".7" opacity=".36"/></pattern>
+ <g id="cover-room" stroke="#694423" fill="none" stroke-linejoin="round">
+  <path d="M0 0H75V16H99V58H76V79H0V53H-15V21H0Z M4 4H71V20H95V54H72V75H4V49H-11V25H4Z" stroke-width="1.5"/>
+  <path d="M4 35H29V4 M33 4V36H71 M33 40H58V75 M62 75V45H95 M4 53H20V75 M24 75V51Q24 43 33 43" stroke-width="1"/>
+  <path d="M40 9H65V27H40Z M43 12H62V24H43Z M66 52H88V66H66Z M69 55H85 M69 59H85 M69 63H85" stroke-width=".75"/>
+  <path d="M0 0H75 M0 79H76 M-15 21V53 M99 16V58" stroke-width="3" stroke-dasharray="1 2"/>
+  <path d="M9 10h12 M9 13h8 M38 46h13 M38 49h10" stroke-width=".65"/>
+ </g>
+ <g id="cover-round" stroke="#694423" fill="none" stroke-width="1">
+  <circle r="27"/><circle r="23"/><circle r="13"/><circle r="10"/>
+  <path d="M0-23V-13 M12-20L7-11 M20-12L11-7 M23 0H13 M20 12L11 7 M12 20L7 11 M0 23V13 M-12 20L-7 11 M-20 12L-11 7 M-23 0H-13 M-20-12L-11-7 M-12-20L-7-11"/>
+ </g>
+ <pattern id="cover-masonry" width="12" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H12 M0 3.5H12 M3 0V3.5 M9 3.5V7 M0 7H12" fill="none" stroke="#68431f" stroke-width=".55"/></pattern>
+ <radialGradient id="cover-clear"><stop stop-color="#dfc392" stop-opacity=".98"/><stop offset=".68" stop-color="#dfc392" stop-opacity=".92"/><stop offset="1" stop-color="#dfc392" stop-opacity="0"/></radialGradient>
+ <g id="cover-hall" stroke="#694423" fill="none" stroke-linejoin="round">
+  <path d="M0 0H112L130 16V67L112 83H0L-12 68V15Z M4 5H110L125 18V65L110 78H4L-7 66V18Z" stroke-width="1.5"/>
+  <path d="M9 10H107L119 21V61L107 73H9L-2 62V21Z M14 16H103L113 25V57L103 67H14L4 57V26Z" stroke-width=".8"/>
+  <path d="M15 22H101 M15 61H101 M12 30H104 M12 53H104 M0 0H112 M0 83H112" stroke-width=".8"/>
+  <g fill="#694423"><circle cx="18" cy="19" r="1.6"/><circle cx="36" cy="19" r="1.6"/><circle cx="54" cy="19" r="1.6"/><circle cx="72" cy="19" r="1.6"/><circle cx="90" cy="19" r="1.6"/><circle cx="18" cy="64" r="1.6"/><circle cx="36" cy="64" r="1.6"/><circle cx="54" cy="64" r="1.6"/><circle cx="72" cy="64" r="1.6"/><circle cx="90" cy="64" r="1.6"/></g>
+  <path d="M-12 15V68 M112 0L130 16V67L112 83" stroke-width="3" stroke-dasharray="1 2"/>
+ </g>
+ <g id="cover-library" stroke="#694423" fill="none">
+  <path d="M0 0H88V12H105V72H83V86H0V65H-13V20H0Z M4 4H84V16H101V68H79V82H4V61H-9V24H4Z" stroke-width="1.5"/>
+  <path d="M10 10H78V76H10Z M15 15H73V71H15Z M20 20H68V66H20Z" stroke-width=".85"/>
+  <path d="M23 24H34V60H23Z M40 24H49V60H40Z M55 24H65V60H55Z M23 29H34 M23 34H34 M23 39H34 M23 44H34 M23 49H34 M23 54H34 M40 29H49 M40 35H49 M40 41H49 M40 47H49 M40 53H49 M55 29H65 M55 34H65 M55 39H65 M55 44H65 M55 49H65 M55 54H65" stroke-width=".8"/>
+  <path d="M83 20H96V34H83Z M83 39H96V53H83Z M-6 28H2 M-6 33H2 M-6 38H2 M-6 43H2 M-6 48H2 M-6 53H2" stroke-width=".8"/>
+ </g>
+ <g id="cover-court" stroke="#694423" fill="none">
+  <path d="M0 0H93L110 17V83L93 100H0L-16 84V16Z M4 5H91L105 19V80L91 95H4L-11 81V19Z M9 11H87L99 23V76L87 89H9L-5 77V23Z" stroke-width="1.2"/>
+  <path d="M16 19H81L91 28V70L81 81H16L3 70V29Z M23 27H75L83 35V64L75 73H23L13 64V35Z" stroke-width=".85"/>
+  <path d="M0 0L9 11 M93 0L87 11 M110 83L99 76 M93 100L87 89 M0 100L9 89 M-16 84L-5 77" stroke-width=".8"/>
+  <circle cx="48" cy="50" r="14"/><circle cx="48" cy="50" r="10"/><path d="M48 36V64 M34 50H62 M38 40L58 60 M58 40L38 60" stroke-width=".7"/>
+ </g>
+ <g id="cover-spiral" stroke="#694423" fill="none"><circle r="30" stroke-width="1.5"/><circle r="26" stroke-width=".8"/><circle r="9" stroke-width="1.2"/><circle r="5" stroke-width=".7"/><g id="cover-stair-lines"></g></g>
+ <pattern id="cover-etch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M-1 1L3 5 M1-1L5 3" stroke="#694423" stroke-width=".7" fill="none"/></pattern>
+ <g id="cover-toad" stroke="#694423" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 44Q8 39 15 34L22 30Q22 20 30 18Q37 17 41 24Q53 19 63 28Q73 35 71 48Q73 56 65 61Q54 66 41 62L27 57Q18 53 13 44Z" fill="#d9bc89" stroke-width="1.7"/>
+  <path d="M39 26Q55 21 64 32Q72 41 66 52L52 57 39 46 31 35Z" fill="url(#cover-etch)" stroke-width=".75"/>
+  <path d="M14 42Q22 45 30 43Q38 42 43 38 M15 46Q25 51 36 47 M19 49Q28 54 38 51 M34 32Q39 28 44 28 M40 36Q47 31 54 32" stroke-width="1"/>
+  <path d="M21 31Q20 22 28 20Q36 18 39 26Q40 33 33 36Q26 38 21 31Z" fill="#d9bc89" stroke-width="1.6"/>
+  <ellipse cx="30" cy="28" rx="5.6" ry="5" stroke-width="1.2"/>
+  <path d="M25 28Q30 25 35 28Q30 31 25 28Z" fill="#694423" stroke-width=".7"/>
+  <path d="M23 23Q29 19 35 23 M22 34Q27 38 33 37 M15 37l2-1" stroke-width="1"/>
+  <path d="M64 49Q72 52 68 57Q64 61 51 64L43 65Q39 65 40 62L50 57 59 51Z" fill="#d9bc89" stroke-width="1.5"/>
+  <path d="M49 43Q53 37 61 39Q70 41 72 49Q74 55 68 58Q62 61 55 56Q47 52 49 43Z" fill="#d9bc89" stroke-width="1.7"/>
+  <path d="M51 44Q56 39 63 42Q70 46 69 52Q68 56 63 56 M53 47Q57 43 63 46Q67 49 66 52 M43 62Q52 60 61 56" stroke-width=".85"/>
+  <path d="M41 62Q47 65 54 63L63 61Q65 61 67 63L76 65Q70 65 66 66Q70 69 76 71Q68 69 63 69Q65 72 69 75Q62 71 59 70Q59 73 62 76Q56 72 52 68Q47 67 42 65Z" fill="#d9bc89" stroke-width="1.25"/>
+  <path d="M48 65Q58 64 66 64L76 65 M50 66Q58 65 64 67L76 71 M51 67Q57 67 62 69L69 75 M51 67Q56 69 59 72L62 76" stroke-width=".8"/>
+  <path d="M28 46Q23 50 25 55L20 61Q18 61 16 62L10 65Q16 64 19 64L13 69Q19 67 22 65L19 72Q24 68 26 65L28 70Q29 65 27 62Q32 57 30 53L32 48" fill="#d9bc89" stroke-width="1.3"/>
+  <path d="M25 57L21 63 10 65 M23 63L13 69 M25 63L19 72 M27 62L28 70" stroke-width=".7"/>
+  <path d="M33 53Q37 58 44 59 M34 55Q37 61 44 62 M53 47l3 2 M57 45l3 2 M61 47l3 2 M56 51l3 2 M60 53l2 1" stroke-width=".65"/>
+  <g fill="#d9bc89" stroke-width=".9">
+   <ellipse cx="43" cy="27" rx="2.1" ry="1.4"/><ellipse cx="50" cy="26" rx="2.4" ry="1.5"/><ellipse cx="57" cy="29" rx="2.2" ry="1.5"/>
+   <ellipse cx="63" cy="34" rx="2.1" ry="1.6"/><ellipse cx="48" cy="34" rx="2.3" ry="1.7"/><ellipse cx="55" cy="36" rx="2.1" ry="1.5"/>
+   <ellipse cx="39" cy="39" rx="1.8" ry="1.3"/><ellipse cx="43" cy="46" rx="1.8" ry="1.3"/><ellipse cx="35" cy="50" rx="1.6" ry="1.2"/>
+  </g>
+  <path d="M8 73Q25 70 39 73 M43 74Q57 71 73 74" stroke-width=".65"/>
+ </g>
+ <g id="cover-brew" stroke="#694423" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 31Q15 36 20 39Q15 59 30 66Q42 73 55 66Q70 58 65 39Q70 35 71 31Z" fill="url(#cover-etch)"/>
+  <ellipse cx="42" cy="31" rx="29" ry="6" fill="#d9bc89"/><ellipse cx="42" cy="30" rx="24" ry="3" fill="url(#cover-etch)"/>
+  <path d="M14 41Q4 38 5 46Q7 52 18 51 M68 41Q78 38 77 46Q75 52 65 51 M27 63l-5 10 8-1 5-6 M54 66l5 7 8 1-5-11"/>
+  <path d="M24 45Q23 56 33 61 M29 43Q29 53 36 57 M29 23Q20 17 32 10T34 2 M43 22Q36 16 46 10T48 2 M55 23Q51 17 59 13"/>
+ </g>
+ <g id="cover-broom" stroke="#694423" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M35 46Q42 36 49 32Q55 28 59 20Q63 13 70 8Q73 5 75 7Q76 9 72 12Q65 18 63 23Q59 32 52 36Q44 41 39 49Z" fill="#d9bc89" stroke-width="1.6"/>
+  <path d="M39 44Q46 36 52 33Q59 28 61 22Q65 14 73 8 M44 39l5-3 M53 31l4-4 M64 18l4-5 M69 12l4-3" stroke-width=".75"/>
+  <path d="M56 27q2-4 4-4q1 2-2 4Z M46 35q2-3 4-3" stroke-width=".8"/>
+  <path d="M36 42Q28 44 21 51Q12 56 5 70L8 69 7 72Q15 72 22 69L25 70Q35 65 40 56L44 48Z" fill="url(#cover-etch)" stroke-width="1.55"/>
+  <g stroke-width=".75">
+   <path d="M35 45Q23 50 18 57T7 69 M36 46Q23 52 19 59T10 71 M37 47Q27 53 22 60T14 70 M38 48Q28 55 25 61T18 69"/>
+   <path d="M39 48Q31 54 28 61T22 68 M40 49Q34 57 31 62T25 68 M41 50Q36 58 34 61T29 65 M33 46Q23 48 17 55L9 64"/>
+   <path d="M32 50Q20 57 14 67 M35 51Q26 59 23 66 M38 53Q32 61 29 63"/>
+  </g>
+  <path d="M32 42Q37 44 43 48L41 52Q35 48 29 46Z M28 47Q34 49 40 53L38 57Q31 53 25 51Z" fill="#d9bc89" stroke-width="1.2"/>
+  <path d="M32 44l9 5 M29 49l9 5 M27 51l10 5" stroke-width=".75"/>
+  <path d="M42 49q5 1 4 5q-1 3-5 0 M43 53q3 4 1 8 M42 54q1 5-2 8" stroke-width=".9"/>
+  <path d="M5 74q8-1 15-3 M24 70l6-3" stroke-width=".65"/>
+ </g>
+ <g id="cover-stars" stroke="#694423" fill="none" stroke-width="1.3" stroke-linejoin="round">
+  <path d="M39 8L44 25 61 30 44 35 39 52 34 35 17 30 34 25Z M39 15L42 28 54 30 42 32 39 45 36 32 24 30 36 28Z" fill="url(#cover-etch)"/>
+  <path d="M65 43l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z M13 48l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  <path d="M15 15l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z M60 10l1 3 4 1-4 2-1 3-2-3-3-2 3-1Z"/>
+  <circle cx="39" cy="30" r="3"/><path d="M28 9L30 15 M48 7L47 13 M26 52L23 59 M49 50L52 57" stroke-width=".8"/>
+ </g>
+ <g id="cover-orb" stroke="#694423" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="41" cy="30" r="23" fill="url(#cover-etch)"/><circle cx="41" cy="30" r="19" fill="#d9bc89"/>
+  <path d="M25 29Q28 15 39 14 M27 35Q31 46 44 47 M38 21l3 5 6 2-6 2-3 6-2-6-5-2 5-2Z M48 34l2 3 4 1-4 2-2 3-1-3-4-2 4-1Z"/>
+  <path d="M24 47Q40 55 58 47L54 56Q48 62 54 65L63 70V74H19V70L28 65Q34 62 28 56Z" fill="url(#cover-etch)"/>
+  <path d="M27 55Q41 60 55 55 M25 68H57 M21 72H61"/>
+ </g>
+ <g id="cover-sole" fill="#61341e"><use href="#sole" transform="rotate(-90) scale(.34)"/></g>
+ <g id="cover-spire" stroke="#694423" stroke-linejoin="round" fill="none" stroke-width="1.5">
+  <path d="M-17 0V-64Q0-72 17-64V0Q0 8-17 0Z" fill="#d9bc89"/>
+  <path d="M-17-64Q-9-76-5-92Q-2-104 0-113Q2-104 5-92Q9-76 17-64Q0-57-17-64Z" fill="url(#roof-hatch)"/>
+  <path d="M0-113q-3-3 0-7q3 4 0 7Z" fill="#795038" stroke-width=".8"/>
+  <path d="M-19-65Q0-56 19-65 M-18-60Q0-51 18-60 M-17-20Q0-12 17-20 M-17-16Q0-8 17-16 M-10-72Q-3-89 0-106 M10-72Q3-89 0-106" stroke-width="1.1"/>
+  <path d="M-17-57Q-10-53-5-53V3Q-12 2-17 0Z" fill="url(#cover-masonry)" stroke-width=".8"/>
+  <use href="#gothic-window" transform="translate(-10 -46) scale(.62 .9)"/>
+  <use href="#gothic-window" transform="translate(2 -48) scale(.85 1.05)"/>
+  <path d="M-13-7Q0-1 13-7 M-13-55Q0-49 13-55" stroke-width=".8"/>
+ </g>
+ <path id="cover-ribbon-line" d="M345 145Q450 128 555 145"/>
+ <path id="cover-title-line" d="M357 388Q450 376 543 388"/>
+ <path id="cover-title-line-two" d="M354 417Q450 405 546 417"/>
+ <path id="cover-walk-a" d="M18 127Q98 99 128 165T222 223Q263 238 270 290 M13 410Q95 390 121 348T224 318 M67 645Q132 568 210 590T322 560 M579 62Q652 105 707 81T887 118 M609 551Q657 502 710 521T881 469 M625 653Q707 596 759 627T893 606"/>
+ <symbol id="cover-map" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice">
+  <rect width="900" height="700" fill="#d9bc89"/>
+  <rect width="900" height="700" fill="url(#cover-grain)"/>
+  <g opacity=".82" id="cover-rooms"></g>
+  <g fill="none" stroke="#694423" stroke-width="1" opacity=".75">
+   <path d="M0 174Q105 126 186 200T296 237 M0 181Q105 133 186 207T296 244 M0 442Q94 416 161 375T283 353 M0 449Q94 423 161 382T283 360"/>
+   <path d="M900 158Q798 118 719 197T605 235 M900 165Q798 125 719 204T605 242 M900 442Q806 416 739 375T617 353 M900 449Q806 423 739 382T617 360"/>
+   <path d="M265 0Q306 86 269 150T315 243 M272 0Q313 86 276 150T322 243 M635 0Q594 86 631 150T585 243 M628 0Q587 86 624 150T578 243"/>
+  </g>
+  <g id="cover-steps" opacity=".9"></g>
+  <ellipse cx="450" cy="335" rx="240" ry="213" fill="url(#cover-clear)"/>
+  <g id="cover-ribbon">
+  <g stroke="#68431f" fill="none" stroke-width="1.5">
+   <path d="M278 135Q308 113 337 134T390 133Q414 109 450 130Q486 109 510 133T563 134Q592 113 622 135Q607 143 589 142Q599 157 577 160Q560 145 538 151Q512 171 486 153Q467 144 450 155Q433 144 414 153Q388 171 362 151Q340 145 323 160Q301 157 311 142Q293 143 278 135Z"/>
+   <path d="M285 135Q310 121 337 140 M615 135Q590 121 563 140 M315 144Q329 137 345 145 M585 144Q571 137 555 145"/>
+  </g>
+  <text text-anchor="middle" fill="#68431f" font-family="Georgia,serif" font-size="17" font-style="italic" letter-spacing="2"><textPath href="#cover-ribbon-line" startOffset="50%">Тайный Санта</textPath></text>
+  </g>
+    <g id="cover-emblem" stroke-linejoin="round" stroke-linecap="round">
+   <g stroke="#694423" fill="none">
+    <path d="M259 458l24-19 18 2 17-17 33 8 26-11 38 14 35-10 38 10 36-12 30 9 22-5 24 17 20 2 23 19-24 13-38 3-32 14-50 5-48 12-45-11-48-2-34-14-35-5Z" fill="url(#cover-etch)" stroke-width="1.5"/>
+    <path d="M267 460l38-10 18 3 26-13 M282 470l39-10 29 6 33-11 M346 480l34-13 39 5 31-10 M450 499l18-21 35-5 28-14 M516 483l44-20 27-1 35-14 M569 479l31-13 28-6" stroke-width="1"/>
+    <path d="M278 452V374L345 344V422L305 453Z" fill="url(#cover-masonry)" stroke-width="1.7"/>
+    <path d="M278 374l33-52 57-23-23 45Z" fill="url(#roof-hatch)" stroke-width="1.7"/>
+    <path d="M311 322l57-23 40 22-63 23Z" fill="url(#cover-etch)" stroke-width="1.4"/>
+    <path d="M278 380l67-30 M282 389l59-26 M286 435l54-23" stroke-width="1.2"/>
+    <path d="M287 424v-26q0-7 6-13 6 1 6 8v26Z M305 416v-26q0-7 6-13 6 1 6 8v26Z M323 408v-26q0-7 6-13 6 1 6 8v26Z" fill="#795038" stroke-width="1"/>
+    <path d="M292 395v24 M310 387v24 M328 379v24 M286 408l13-6 M304 400l13-6 M322 392l13-6" stroke="#d9bc89" stroke-width=".8"/>
+    <path d="M350 375V316l52-24 48 22v66Z" fill="url(#cover-masonry)" stroke-width="1.5"/>
+    <path d="M345 316l32-49 57 23 18 24-50-22Z" fill="url(#roof-hatch)" stroke-width="1.7"/>
+    <path d="M351 323l51-23 46 20 M362 319v34 M375 313v32 M389 306v32" stroke-width="1"/>
+    <path d="M350 337q6-14 13-7v22 M366 329q6-14 13-7v22 M382 322q6-14 13-7v22 M399 317q6-11 13-2v22" stroke-width="1.1"/>
+    <path d="M346 352l54-23 46 20 M347 356l54-23 45 20 M353 357v15 M369 350v17 M385 344v17 M401 339v16" stroke-width=".9"/>
+    <path d="M478 365l45-37 67 19 25 36-67 38-70-33Z" fill="url(#roof-hatch)" stroke-width="1.6"/>
+    <path d="M484 379l63 28 63-31v51l-63 34-63-31Z" fill="url(#cover-masonry)" stroke-width="1.7"/>
+    <path d="M547 408v53 M550 416l57-29 M551 449l56-29" stroke-width="1.2"/>
+    <path d="M555 444v-18q0-7 6-12 6 0 6 7v17Z M574 435v-18q0-7 6-12 6 0 6 7v17Z M593 425v-18q0-7 6-12 6 0 6 7v17Z" fill="#795038" stroke-width="1"/>
+    <path d="M553 451q4-18 10-19q6-1 6 10 M571 443q4-18 10-19q6-1 6 10 M590 433q4-18 10-19q6-1 6 10" stroke-width=".85"/>
+    <path d="M619 406l22-12 18 7-22 14Z M619 406v25l18 11 22-16v-25 M637 415v27 M623 431q0-15 6-16q5 1 5 21 M640 435q2-17 8-20q6-2 8 9" fill="url(#cover-masonry)" stroke-width="1.2"/>
+    <path d="M416 346V268l26-16 29 15v81Z" fill="url(#cover-masonry)" stroke-width="1.6"/>
+    <path d="M411 267Q430 239 437 213L441 195Q446 229 476 267L442 252Z" fill="url(#roof-hatch)" stroke-width="1.8"/>
+    <path d="M441 195q-3-4 0-8q3 4 0 8Z" fill="#795038" stroke-width=".9"/>
+    <path d="M419 271l23-12 27 13 M420 277l22-12 26 13 M421 259q13-24 20-55 M462 259q-14-24-21-55" stroke-width="1.2"/>
+    <use href="#gothic-window" transform="translate(423 280) scale(.8 1.15)"/>
+    <use href="#gothic-window" transform="translate(440 272) scale(.9 1.3)"/>
+    <use href="#gothic-window" transform="translate(454 280) scale(.75 1.1)"/>
+    <use href="#cover-spire" transform="translate(350 378) scale(.88 1.12)"/>
+    <use href="#cover-spire" transform="translate(396 346) scale(.72 .95)"/>
+    <use href="#cover-spire" transform="translate(488 353) scale(.86 1.25)"/>
+    <use href="#cover-spire" transform="translate(540 389) scale(1.05 1.22)"/>
+    <use href="#cover-spire" transform="translate(600 423) scale(.8 .95)"/>
+    <use href="#cover-spire" transform="translate(290 435) scale(.72 .85)"/>
+    <path d="M549 363l34-21 45 14-34 25Z" fill="url(#roof-hatch)" stroke-width="1.5"/>
+    <path d="M550 364l44 16 34-23v24l-34 24-44-17Z" fill="url(#cover-masonry)" stroke-width="1.4"/>
+    <path d="M594 380v25 M557 385v-12q4-6 8 3v12 M570 390v-12q4-6 8 3v12 M602 391v-13q4-8 8-7v14 M616 382v-13q4-7 8-8v13" stroke-width="1.1"/>
+    <path d="M307 441l21-10 15 7-20 11Z M314 449v-8l9 5v8 M329 455v-9l8-5v10" fill="url(#cover-masonry)" stroke-width="1"/>
+    <path d="M281 458l19 2 17 10 M297 469l18-1 25 13 M324 479l21 3 12 9 M377 491l18-2 23 11 M485 500l22-8 18 2 M541 488l20-11 20-1 M596 462l15-12 21-4" stroke-width=".85"/>
+    <path d="M296 437l66 29 84 25 86-27 64-34v20l-64 37-86 24-84-27-66-31Z" fill="url(#cover-masonry)" stroke-width="1.7"/>
+    <path d="M301 440l61 29 84 26 86-27 60-33 M303 447l61 29 82 26 85-28 60-33" stroke-width="1.1"/>
+    <path d="M359 466v-11l7 3v11 M380 473v-11l7 3v11 M510 471v-11l7-3v11 M531 465v-11l7-3v11" stroke-width="1.2"/>
+    <path d="M293 354v-23q10 3 20-2v12q-10 6-20 2 M541 276v-18q12 4 22-2v12q-10 6-22 2" stroke-width="1"/>
+    <path d="M263 440q-13-14-24-8 M628 439q14-18 25-11 M273 446l-16-3 M619 445l18-5" stroke-width=".8"/>
+    <path d="M368 365Q402 342 449 326Q496 342 532 365L518 417Q487 436 449 450Q411 436 382 417Z" fill="#733d2b" stroke-width="2"/>
+    <path d="M376 367Q408 347 449 334Q490 347 524 367L511 413Q482 430 449 442Q416 430 389 413Z" stroke="#d6b17a" stroke-width="1"/>
+   </g>
+   <g fill="#f3ddb0" text-anchor="middle" font-family="Georgia,serif">
+    <text font-size="28"><textPath href="#cover-title-line" startOffset="50%">Карта</textPath></text>
+    <text font-size="27"><textPath href="#cover-title-line-two" startOffset="50%">волшебства</textPath></text>
+   </g>
+  </g>
+  <text x="450" y="538" text-anchor="middle" fill="#68431f" font-family="Georgia,serif" font-style="italic" font-size="19" letter-spacing="2">Посвящается Кате</text>
+ </symbol>
+ <symbol id="cover-map-mobile" viewBox="0 0 440 760" preserveAspectRatio="xMidYMid meet">
+  <rect width="440" height="760" fill="#d9bc89"/>
+  <rect width="440" height="760" fill="url(#cover-grain)"/>
+  <g stroke="#694423" fill="none" stroke-width="1" opacity=".65">
+   <path d="M0 128Q62 106 75 172T47 266Q15 307 64 349 M0 134Q62 112 69 174T42 267Q9 307 59 353"/>
+   <path d="M440 147Q386 125 365 184T394 279Q427 314 380 354 M440 153Q391 131 371 186T399 277Q431 314 385 358"/>
+   <path d="M0 503Q70 476 101 531T185 596 M0 510Q66 482 95 534T181 602 M440 508Q377 480 346 534T265 601 M440 515Q381 486 352 538T269 607"/>
+  </g>
+  <g id="mobile-rooms" opacity=".82"></g>
+  <ellipse cx="220" cy="368" rx="151" ry="185" fill="url(#cover-clear)"/>
+  <use href="#cover-ribbon" transform="translate(220 152) scale(.67) translate(-450 -140)"/>
+  <use href="#cover-emblem" transform="translate(220 374) scale(.82) translate(-450 -380)"/>
+  <text x="220" y="524" text-anchor="middle" fill="#68431f" font-family="Georgia,serif" font-style="italic" font-size="17">Посвящается Кате</text>
+ </symbol>
+</defs>
+</svg>
+<div class="folded-map">
+ <div class="cover-leaf left">
+  <svg class="cover-print desktop-print" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cover-map" width="900" height="700"/></svg>
+  <svg class="cover-print mobile-print" viewBox="0 0 440 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#cover-map-mobile" width="440" height="760"/></svg>
+ </div>
+ <div class="cover-leaf right">
+  <svg class="cover-print desktop-print" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cover-map" width="900" height="700"/></svg>
+  <svg class="cover-print mobile-print" viewBox="0 0 440 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#cover-map-mobile" width="440" height="760"/></svg>
+ </div>
+ <div class="cover-action"><button id="open-folded-map">Открыть карту ✦</button></div>
+</div>
+</main>
+<script>
+const svgArtNS='http://www.w3.org/2000/svg';
+const rooms=document.getElementById('cover-rooms');
+const motifs=[
+ ['toad',16,8,-12,1.15],['stars',109,8,18,.85],['broom',179,-12,9,1.2],['orb',284,6,-14,1.05],
+ ['stars',379,2,12,.85],['brew',467,-13,15,1.15],['broom',580,5,-12,1.08],['toad',689,-5,13,1.15],['orb',794,3,-12,1.2],
+ ['brew',-16,109,14,1.2],['toad',82,101,-16,1.03],['orb',175,104,17,1.14],['stars',263,94,-10,.9],
+ ['broom',-13,220,-16,1.22],['stars',85,216,8,.95],['toad',170,212,15,1.17],
+ ['orb',-20,333,-12,1.2],['brew',78,323,10,1.17],['broom',173,318,-15,1.15],
+ ['toad',-10,448,11,1.23],['orb',89,436,-13,1.16],['stars',184,433,16,.95],
+ ['brew',0,562,-13,1.15],['broom',98,548,11,1.17],['toad',195,560,-14,1.14],
+ ['stars',285,576,16,.95],['orb',369,580,-9,1.16],['brew',472,576,13,1.2],['broom',581,568,-12,1.17],
+ ['toad',671,550,13,1.18],['orb',777,550,-13,1.18],['stars',851,627,12,.95],
+ ['brew',694,433,-15,1.17],['broom',799,440,13,1.2],['stars',850,374,-14,.95],
+ ['toad',712,318,-13,1.18],['orb',812,325,15,1.2],
+ ['broom',708,210,15,1.2],['brew',806,214,-13,1.2],
+ ['stars',629,101,-12,.95],['toad',710,105,14,1.2],['orb',805,109,-10,1.18]
+];
+for(const [kind,x,y,turn,scale] of motifs){
+ const motif=document.createElementNS(svgArtNS,'use');
+ motif.setAttribute('href','#cover-'+kind);
+ motif.setAttribute('transform','translate('+x+' '+y+') rotate('+turn+' 40 40) scale('+scale+')');
+ rooms.appendChild(motif);
+}
+const mobileRooms=document.getElementById('mobile-rooms');
+const mobileMotifs=[
+ ['toad',12,12,-12,.82],['stars',90,13,12,.72],['broom',154,3,-8,.9],
+ ['orb',239,8,10,.83],['brew',320,7,-12,.9],['stars',394,57,15,.6],
+ ['brew',-7,92,12,.8],['toad',32,174,-10,.85],['orb',-15,243,13,.83],
+ ['broom',15,327,-12,.83],['stars',-8,406,10,.68],['toad',11,462,-12,.82],
+ ['orb',359,109,12,.86],['broom',372,193,-13,.82],['toad',367,265,14,.86],
+ ['brew',375,347,-13,.84],['orb',366,435,10,.85],
+ ['stars',29,559,-10,.75],['broom',94,552,12,.87],['toad',171,561,-12,.86],
+ ['orb',249,552,10,.86],['brew',327,556,-10,.9],['stars',386,624,12,.65]
+];
+for(const [kind,x,y,turn,scale] of mobileMotifs){
+ const motif=document.createElementNS(svgArtNS,'use');
+ motif.setAttribute('href','#cover-'+kind);
+ motif.setAttribute('transform','translate('+x+' '+y+') rotate('+turn+' 40 40) scale('+scale+')');
+ mobileRooms.appendChild(motif);
+}
+const inscriptions=[
+ [69,204,-12,'Жабий двор'],[37,320,8,'Котлы зельеварения'],
+ [112,539,-12,'Путь метёл'],[299,583,-9,'Звёздный час'],
+ [692,204,-14,'Хрустальные сферы'],[743,314,12,'Тайные чары'],
+ [699,540,12,'Жабий хор'],[484,684,-7,'Созвездия']
+];
+for(const [x,y,turn,label] of inscriptions){
+ const caption=document.createElementNS(svgArtNS,'text');
+ caption.setAttribute('transform','translate('+x+' '+y+') rotate('+turn+')');
+ caption.setAttribute('font-family','Georgia,serif');
+ caption.setAttribute('font-size','8');
+ caption.setAttribute('font-style','italic');
+ caption.setAttribute('letter-spacing','.6');
+ caption.setAttribute('fill','#694423');
+ caption.textContent=label;
+ rooms.appendChild(caption);
+}
+// Decorative SVG geometry can be unavailable in some mobile browsers.
+// Keep the interactive map working even when it cannot be measured.
+try{
+const coverRoute=document.getElementById('cover-walk-a');
+const coverSteps=document.getElementById('cover-steps');
+for(let distance=8,i=0;distance<coverRoute.getTotalLength();distance+=13,i++){
+ const point=coverRoute.getPointAtLength(distance);
+ const ahead=coverRoute.getPointAtLength(Math.min(distance+2,coverRoute.getTotalLength()));
+ const angle=Math.atan2(ahead.y-point.y,ahead.x-point.x)*180/Math.PI+90;
+ const step=document.createElementNS(svgArtNS,'use');
+ const offset=i%2===0?-3:3;
+ step.setAttribute('href','#cover-sole');
+ const tangent=angle*Math.PI/180-Math.PI/2;
+ step.setAttribute('transform','translate('+(point.x-Math.sin(tangent)*offset)+' '+(point.y+Math.cos(tangent)*offset)+') rotate('+angle+') scale('+(i%2===0?1:-1)+' 1)');
+ coverSteps.appendChild(step);
+}
+}catch(error){ /* The printed footsteps are optional. */ }
+const foldedMap=document.querySelector('.folded-map');
+const intro=document.getElementById('intro');
+const openMap=document.getElementById('open-folded-map');
+intro.inert=true;
+function restoreFoldedMap(){
+ intro.inert=true;
+ document.querySelectorAll('.riddle-form').forEach(form=>{
+  form.reset();
+  form.dataset.attempts='0';
+  form.querySelector('.riddle-feedback').textContent='';
+  form.querySelector('input').removeAttribute('aria-invalid');
+ });
+ document.querySelector('.map').classList.remove('map-open');
+ foldedMap.classList.remove('opening');
+ foldedMap.hidden=false;
+ openMap.disabled=false;
+ openMap.focus({preventScroll:true});
+}
+openMap.addEventListener('click',()=>{
+ openMap.disabled=true;
+ document.querySelector('.map').classList.add('map-open');
+ foldedMap.classList.add('opening');
+ const finishOpening=()=>{
+  foldedMap.hidden=true;
+  intro.inert=false;
+  intro.querySelector('button').focus({preventScroll:true});
+ };
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)finishOpening();
+ else setTimeout(finishOpening,1800);
+});
+const hollyArt='<svg class="holly" viewBox="0 0 60 28" aria-hidden="true"><g fill="#35613a" stroke="#24492c" stroke-width="1"><path d="M30 19Q18 20 8 8L14 9 12 3 21 9 23 5 28 13Z"/><path d="M30 19Q42 20 52 8L46 9 48 3 39 9 37 5 32 13Z"/><path d="M29 19Q15 26 3 18L9 16 6 12 17 15 18 11 25 16Z"/><path d="M31 19Q45 26 57 18L51 16 54 12 43 15 42 11 35 16Z"/></g><g stroke="#86a55d" stroke-width="1" fill="none"><path d="M28 17L13 7 M32 17L47 7 M26 19L9 18 M34 19L51 18"/></g><g fill="#ae2830" stroke="#742028" stroke-width=".8"><circle cx="25" cy="18" r="4"/><circle cx="35" cy="18" r="4"/><circle cx="30" cy="23" r="4"/></g><g fill="#f3a09a"><circle cx="24" cy="16.5" r="1"/><circle cx="34" cy="16.5" r="1"/><circle cx="29" cy="21.5" r="1"/></g></svg>';
+document.querySelectorAll('.candle').forEach(candle=>candle.insertAdjacentHTML('beforeend',hollyArt));
+const svgNS='http://www.w3.org/2000/svg';
+try{
+const steps=document.getElementById('moving-steps');
+const route=document.getElementById('walking-route');
+const length=route.getTotalLength(), stride=29, interval=.42;
+const count=Math.floor(length/stride), cycle=count*interval+3;
+steps.setAttribute('fill','currentColor');
+for(let i=0;i<count;i++){
+ const distance=i*stride+stride/2;
+ const point=route.getPointAtLength(distance);
+ const ahead=route.getPointAtLength(Math.min(length,distance+2));
+ const angle=Math.atan2(ahead.y-point.y,ahead.x-point.x);
+ const side=i%2===0?-7:7;
+ const x=point.x-Math.sin(angle)*side, y=point.y+Math.cos(angle)*side;
+ const step=document.createElementNS(svgNS,'use');
+ step.setAttribute('href','#sole');
+ step.setAttribute('transform','translate('+x+' '+y+') rotate('+(angle*180/Math.PI+(i%2===0?-5:5))+') scale(1 '+(i%2===0?1:-1)+')');
+ step.setAttribute('class','footfall');
+ step.style.setProperty('--cycle',cycle+'s');
+ step.style.setProperty('--delay',(i-3)*interval+'s');
+ steps.appendChild(step);
+}
+}catch(error){ /* Animated footsteps are optional. */ }
+const winter=document.querySelector('.winter');
+for(let i=0;i<55;i++){
+ const flake=document.createElement('span');
+ flake.className='snowflake';
+ const values={'--x':Math.random()*100+'%','--size':(2+Math.random()*5)+'px','--alpha':(.25+Math.random()*.55).toFixed(2),'--duration':(9+Math.random()*13)+'s','--delay':(-Math.random()*22)+'s','--drift':(-45+Math.random()*90)+'px'};
+ Object.entries(values).forEach(([key,value])=>flake.style.setProperty(key,value));
+ winter.appendChild(flake);
+}
+for(let i=0;i<5;i++){
+ const flake=document.createElement('span');
+ flake.className='snowflake ornate';
+ flake.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#snow-crystal"/></svg>';
+ const values={'--x':(i*19+4)+'%','--size':(19+Math.random()*12)+'px','--alpha':'.85','--duration':(16+Math.random()*9)+'s','--delay':(-Math.random()*24)+'s','--drift':(-65+Math.random()*100)+'px'};
+ Object.entries(values).forEach(([key,value])=>flake.style.setProperty(key,value));
+ winter.appendChild(flake);
+}
+function releaseMagic(button){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const rect=button.getBoundingClientRect();
+ const dust=document.querySelector('.magic-dust');
+ for(let i=0;i<18;i++){
+  const spark=document.createElement('span');
+  spark.className='magic-spark';spark.textContent='✦';
+  const angle=i*Math.PI*2/18, distance=35+Math.random()*65;
+  const values={'--x':rect.left+rect.width/2+'px','--y':rect.top+rect.height/2+'px','--dx':Math.cos(angle)*distance+'px','--dy':Math.sin(angle)*distance+'px','--size':(9+Math.random()*10)+'px'};
+  Object.entries(values).forEach(([key,value])=>spark.style.setProperty(key,value));
+  spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+  dust.appendChild(spark);
+ }
+}
+function goToPanel(id,trigger){
+ if(trigger)releaseMagic(trigger);
+ const next=document.getElementById(id);
+ const illustrations={intro:'tower',clue1:'owl',riddle2:'cat',clue2:'wand',end:'cauldron',riddle:'hourglass',clue3:'door'};
+ document.querySelector('.map').dataset.stage=next.id;
+ document.getElementById('stage-illustration').setAttribute('href','#art-'+illustrations[next.id]);
+ document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=true;panel.classList.remove('reveal')});
+ next.hidden=false;next.classList.add('reveal');
+ if(next===intro){restoreFoldedMap();return}
+ const heading=next.querySelector('h2')||next.querySelector('button');
+ heading.tabIndex=-1;heading.focus({preventScroll:true});
+}
+document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>goToPanel(button.dataset.go,button)));
+const answers={
+ mcgonagall:['макгонагалл','mcgonagall'],
+ time:['маховик времени','маховик','хроноворот','поворотник времени','time turner','time-turner','timeturner']
+};
+function normalizeAnswer(value){
+ return value.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9 -]/gi,'').trim().split(' ').filter(Boolean).join(' ');
+}
+function editDistance(a,b){
+ let previous=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const current=[i];
+  for(let j=1;j<=b.length;j++){
+   current[j]=Math.min(current[j-1]+1,previous[j]+1,previous[j-1]+(a[i-1]===b[j-1]?0:1));
+  }
+  previous=current;
+ }
+ return previous[b.length];
+}
+function isCorrectAnswer(key,value){
+ const normalized=normalizeAnswer(value);
+ if(answers[key].includes(normalized))return true;
+ if(key!=='mcgonagall')return false;
+ const surname=normalized.split(' ').filter(word=>!['профессор','профессора','минерва','проф','профессорка'].includes(word)).join(' ');
+ return surname==='mcgonagall'||(surname.length>=8&&surname.length<=14&&surname.startsWith('мак')&&editDistance(surname,'макгонагалл')<=3);
+}
+document.querySelectorAll('.riddle-form').forEach(form=>{
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const input=form.querySelector('input'), feedback=form.querySelector('.riddle-feedback');
+  const key=form.dataset.riddle;
+  if(isCorrectAnswer(key,input.value)){
+   feedback.textContent='';
+   form.dataset.attempts='0';
+   goToPanel(form.dataset.target,form.querySelector('button'));
+   return;
+  }
+  const attempts=Number(form.dataset.attempts||0)+1;
+  form.dataset.attempts=String(attempts);
+  feedback.textContent=attempts>=3
+   ? (key==='mcgonagall'?'Подсказка — эта профессор преподавала трансфигурацию.':'Подсказка — этот предмет носила Гермиона, чтобы успевать на занятия.')
+   : 'Чары пока не сработали. Попробуй ещё раз.';
+  input.setAttribute('aria-invalid','true');
+  input.focus();
+ });
+ form.querySelector('input').addEventListener('input',event=>event.target.removeAttribute('aria-invalid'));
+});
+</script>
+</body>
+</html>
+
+
+
+
+
